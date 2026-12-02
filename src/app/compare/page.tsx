@@ -1,0 +1,1 @@
+import {Header} from '@/components/header';import {Footer} from '@/components/footer';import {CompareGrid} from '@/components/compare-grid';export const metadata={title:'Compare Shirts'};export default function Compare(){return <><Header/><main><CompareGrid/></main><Footer/></>}

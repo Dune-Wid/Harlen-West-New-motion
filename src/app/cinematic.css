@@ -1,0 +1,505 @@
+/* HARLEN WEST / STUDIO RELEASE — a deliberate editorial homepage system.
+ * Storefront pages retain their commerce-first styling.
+ * All motion is progressive enhancement; content is always readable without JS.
+ */
+
+.new-homepage{overflow:clip;background:#f8f4ed}
+.new-homepage main{min-width:0}
+.new-homepage .homepage-shell{isolation:isolate}
+.new-homepage .site-header{z-index:90}
+.new-homepage .site-header--overlay{background:linear-gradient(to bottom,rgba(4,15,25,.28),transparent);color:#fff}
+.new-homepage .site-header--solid{background:rgba(247,242,232,.97)}
+
+/* Campaign: cinematic, full viewport, restrained moving chapters */
+.campaign-hero{position:relative;height:100svh;min-height:690px;max-height:1200px;background:#071a2e;color:#f7f2e8;isolation:isolate;overflow:hidden}
+.campaign-images,.campaign-vignette{position:absolute;inset:0;pointer-events:none}
+.campaign-hero-image{object-fit:cover;object-position:center center;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease, transform 9s linear;will-change:opacity,transform}
+.campaign-hero-image--1{object-position:50% 48%}
+.campaign-hero-image--2{object-position:57% 48%}
+.campaign-hero-image--3{object-position:51% 45%}
+.campaign-hero-image.is-active{opacity:1;transform:scale(1.015)}
+.campaign-vignette{background:linear-gradient(90deg,rgba(3,14,27,.84) 0%,rgba(3,14,27,.57) 32%,rgba(3,14,27,.11) 66%,rgba(3,14,27,.06) 100%),linear-gradient(0deg,rgba(5,16,30,.62),transparent 25%,transparent 70%,rgba(4,16,30,.22));z-index:1}
+.campaign-topline{position:absolute;z-index:2;top:clamp(115px,12vh,155px);left:clamp(26px,5.4vw,104px);right:clamp(26px,5.4vw,104px);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:9px;letter-spacing:.23em;color:rgba(247,242,232,.75)}
+.campaign-inner{position:relative;z-index:2;height:100%;display:flex;align-items:center;max-width:1900px;margin:0 auto;padding:clamp(145px,16vh,200px) clamp(26px,5.4vw,104px) 110px}
+.campaign-copy{width:min(850px,66vw);animation:hwCampaignRise .9s both var(--ease)}
+.campaign-kicker{display:flex;align-items:center;gap:13px;font-size:10px;letter-spacing:.28em;font-weight:600;color:#d4b184;margin-bottom:clamp(25px,3.7vh,47px)}
+.campaign-kicker-line{height:1px;width:32px;flex-shrink:0;background:var(--gold)}
+.campaign-heading{font:400 clamp(5.8rem,9.5vw,11.5rem)/.79 var(--font-editorial);letter-spacing:-.056em;margin:0;text-wrap:balance}
+.campaign-heading>span{display:block}
+.campaign-heading-accent{font-style:italic;color:#cfad7b;padding-left:clamp(35px,6vw,100px)}
+.campaign-copy>p{margin:clamp(25px,3.5vh,42px) 0 26px;max-width:400px;font-size:clamp(12px,1vw,15px);line-height:1.8;color:rgba(247,242,232,.84);font-weight:400}
+.campaign-primary-cta{display:inline-flex;align-items:center;justify-content:space-between;min-width:240px;gap:36px;border:1px solid rgba(216,185,141,.9);padding:17px 20px;background:rgba(5,25,41,.22);color:#fff;font-size:10px;letter-spacing:.17em;font-weight:600;transition:background .28s, color .28s, transform .28s}
+.campaign-primary-cta:hover{background:var(--ivory);border-color:var(--ivory);color:var(--navy);transform:translateY(-3px)}
+.campaign-bottom{position:absolute;z-index:3;left:clamp(26px,5.4vw,104px);bottom:clamp(30px,5vh,68px);right:clamp(26px,5.4vw,104px);display:flex;justify-content:space-between;align-items:end;gap:32px}
+.campaign-scroll{display:flex;align-items:center;gap:12px;color:rgba(247,242,232,.86);font-size:9px;letter-spacing:.21em}
+.campaign-scroll svg{animation:hwDown 2.8s ease-in-out infinite}
+.campaign-chapters{display:flex;align-items:center;gap:15px}
+.campaign-chapter{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:clamp(110px,11vw,190px);background:none;border:0;color:rgba(255,255,255,.6);padding:8px 0;text-align:left;transition:color .25s}
+.campaign-chapter.is-active{color:#fff}
+.campaign-chapter-number{font-size:10px;letter-spacing:.15em}
+.campaign-chapter-label{font-size:9px;letter-spacing:.075em;text-transform:uppercase}
+.campaign-chapter-track{height:2px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.campaign-chapter-track::before{content:"";position:absolute;inset:0;transform:scaleX(0);transform-origin:left;background:#d2ae7d;transition:transform .45s var(--ease)}
+.campaign-chapter.is-active .campaign-chapter-track::before{transform:scaleX(1)}
+.campaign-play-button{background:none;border:1px solid rgba(255,255,255,.48);border-radius:50%;color:#fff;display:grid;place-items:center;width:35px;height:35px;margin-top:13px}
+.campaign-concept-note{z-index:2;bottom:7px;right:clamp(26px,5.4vw,104px);font-size:8px;color:#c9c3b9;letter-spacing:.09em}
+@keyframes hwCampaignRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hwDown{50%{transform:translateY(6px)}}
+
+/* A visual palate cleanser, not a sale banner */
+.brand-signature-strip{min-height:74px;display:flex;justify-content:space-evenly;align-items:center;gap:17px;padding:20px 30px;background:#e8e1d5;border-bottom:1px solid rgba(8,31,58,.06);font-size:9px;font-weight:600;letter-spacing:.17em;text-align:center;color:#354458}
+.brand-signature-cross{font-size:18px;font-weight:400;color:#ac8657;line-height:1}
+
+/* Three different art directions: dark formal, airy smart, warm off-duty. */
+.occasion-editorial{padding:clamp(100px,12vh,185px) clamp(20px,4.7vw,94px) clamp(110px,11vh,165px);background:#f8f4ed;scroll-margin-top:78px}
+.occasion-intro{max-width:1730px;margin:0 auto clamp(45px,5vw,85px);display:flex;align-items:end;justify-content:space-between;gap:35px}
+.occasion-intro .eyebrow{display:block;margin-bottom:25px}
+.occasion-intro .display-heading{font-size:clamp(5.2rem,7.5vw,9.7rem);line-height:.83}
+.occasion-intro .display-heading em{font-style:italic;color:#a78356}
+.occasion-intro>p{max-width:250px;font-size:13px;line-height:1.95;color:#6c6862;margin:0 0 13px}
+.occasion-editorial-grid{max-width:1730px;margin:0 auto;display:grid;grid-template-columns:1.08fr 1fr .97fr;gap:clamp(13px,1.8vw,31px);align-items:stretch}
+.occasion-scene{position:relative;min-width:0;min-height:clamp(510px,42vw,750px);isolation:isolate;overflow:hidden;background:#e8e0d4;color:#fff;transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.occasion-scene-image{position:absolute;inset:0;overflow:hidden}
+.occasion-scene-image img{object-fit:cover;object-position:center 33%;transition:transform 1.1s var(--ease),filter .8s}
+.occasion-scene:hover .occasion-scene-image img{transform:scale(1.055)}
+.occasion-scene:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(8,31,58,.13)}
+.occasion-scene-scrim{position:absolute;inset:0;pointer-events:none}
+.occasion-scene-index,.occasion-scene-bottom,.occasion-scene-copy{position:absolute;z-index:2}
+.occasion-scene-index{top:28px;left:29px;font-size:9px;letter-spacing:.22em}
+.occasion-scene-copy{left:clamp(23px,2.65vw,48px);right:25px;bottom:75px}
+.occasion-scene-eyebrow{font-size:9px;letter-spacing:.17em;font-weight:700}
+.occasion-scene h3{font:400 clamp(4.5rem,6.4vw,8.5rem)/.79 var(--font-editorial);letter-spacing:-.055em;margin:18px 0 19px;text-wrap:balance}
+.occasion-scene-copy p{margin:0 0 25px;font-size:13px;line-height:1.65}
+.occasion-scene-action{font-size:9px;display:inline-flex;gap:20px;align-items:center;border-bottom:1px solid currentColor;padding-bottom:11px;letter-spacing:.17em;font-weight:700}
+.occasion-scene-action svg{transition:transform .3s}
+.occasion-scene:hover .occasion-scene-action svg{transform:translate(3px,-3px)}
+.occasion-scene-bottom{left:29px;bottom:25px;font-size:8px;letter-spacing:.18em;opacity:.74}
+.occasion-scene--office{background:#0a1e34}
+.occasion-scene--office .occasion-scene-image img{filter:saturate(.62) contrast(1.17) brightness(.75);object-position:53% center}
+.occasion-scene--office .occasion-scene-scrim{background:linear-gradient(0deg,rgba(4,17,32,.89),transparent 68%),linear-gradient(90deg,rgba(4,17,32,.4),transparent 60%)}
+.occasion-scene--office::before{content:"";position:absolute;z-index:2;top:0;left:0;width:4px;height:38%;background:#ba9360}
+.occasion-scene--smart-casual{background:#eee9e0;color:#091f35;border:14px solid #eae4da}
+.occasion-scene--smart-casual .occasion-scene-image{inset:0 0 30%}
+.occasion-scene--smart-casual .occasion-scene-image img{filter:saturate(.95) brightness(1.06);object-position:center 30%}
+.occasion-scene--smart-casual .occasion-scene-scrim{display:none}
+.occasion-scene--smart-casual .occasion-scene-index{color:white;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.occasion-scene--smart-casual .occasion-scene-copy{bottom:42px;left:clamp(14px,2vw,35px);right:15px}
+.occasion-scene--smart-casual .occasion-scene-copy h3{font-size:clamp(4.1rem,5.4vw,7.5rem);margin:8px 0 8px}
+.occasion-scene--smart-casual .occasion-scene-copy p{margin-bottom:12px}
+.occasion-scene--smart-casual .occasion-scene-bottom{display:none}
+.occasion-scene--weekend{background:#846243;min-height:clamp(530px,44vw,790px);margin-top:-31px}
+.occasion-scene--weekend .occasion-scene-image img{filter:sepia(.21) saturate(1.4) contrast(1.08);object-position:center 24%}
+.occasion-scene--weekend .occasion-scene-scrim{background:linear-gradient(0deg,rgba(49,24,13,.87),rgba(49,24,13,.03) 65%),linear-gradient(90deg,rgba(56,35,21,.24),transparent)}
+.occasion-scene--weekend .occasion-scene-copy{bottom:85px}
+.occasion-scene--weekend h3{font-style:italic;font-size:clamp(5.1rem,7vw,9.1rem)}
+
+.cinema-interlude{background:#0b2036;color:#f7f2e8;text-align:center;min-height:clamp(330px,39vw,590px);padding:clamp(80px,10vw,145px) 25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.cinema-interlude-index{font-size:9px;letter-spacing:.24em;color:#d1b48e}
+.cinema-interlude p{font:400 clamp(4.6rem,7.2vw,9rem)/.91 var(--font-editorial);letter-spacing:-.052em;margin:0;text-wrap:balance}
+.cinema-interlude p em{color:#b7986d;font-weight:400}
+.cinema-interlude-line{width:70px;height:1px;background:#ba9360}
+
+/* Minimal shopping intermission inside the narrative. */
+.cinema-essentials{padding-top:clamp(98px,11vw,175px);padding-bottom:clamp(105px,11vw,170px)}
+.cinema-essentials .section-heading{align-items:end;margin-bottom:clamp(46px,5vw,70px)}
+.cinema-essentials .section-heading .display-heading{font-size:clamp(4.9rem,7.1vw,9.1rem)}
+.cinema-essentials .section-heading em{font-style:italic;color:#96734f}
+.cinema-essentials-side{display:flex;flex-direction:column;gap:25px;align-items:flex-start}
+.cinema-essentials-side p{max-width:250px;color:#676765;font-size:13px;line-height:1.8;margin:0}
+.cinema-essentials .product-card-image{aspect-ratio:4/4.8}
+.cinema-essentials .product-card{transition:transform .45s var(--ease)}
+.cinema-essentials .product-card:hover{transform:translateY(-5px)}
+.cinema-essentials-note{font-size:9px;letter-spacing:.1em;margin-top:40px;color:#928d85}
+
+/* Campaign craft story */
+.cinema-craft{display:grid;grid-template-columns:56% 44%;min-height:clamp(560px,58vw,900px);background:#0b2239;color:#fff}
+.cinema-craft-visual{position:relative;overflow:hidden;min-height:500px}
+.cinema-craft-visual img{object-fit:cover;object-position:center 45%;transition:transform 1.3s var(--ease);filter:saturate(.7) contrast(1.08)}
+.cinema-craft-visual:hover img{transform:scale(1.035)}
+.cinema-craft-visual-label{position:absolute;bottom:30px;left:35px;right:35px;display:flex;justify-content:space-between;gap:15px;font-size:9px;letter-spacing:.17em;color:white;text-shadow:0 1px 6px #111}
+.cinema-craft-body{padding:clamp(45px,6vw,110px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(22px,3vw,42px)}
+.cinema-craft-body h2{font-size:clamp(5.7rem,7vw,9rem)}
+.cinema-craft-body h2 em{font-style:italic}
+.cinema-craft-body p{font-size:14px;line-height:1.95;max-width:360px;color:#c9c8c5;margin:0}
+.cinema-craft-small{font-size:9px;letter-spacing:.17em;margin-top:15px;color:#baa17e}
+
+/* Existing brand section v4 integrated as a quiet full-bleed moment */
+.new-homepage .brand-introduction{padding-block:clamp(110px,10vw,185px);background:#eae3d8;gap:clamp(35px,6vw,110px)}
+.new-homepage .brand-introduction__visual{box-shadow:0 30px 85px rgba(9,31,52,.13)}
+.new-homepage .brand-introduction__monogram{opacity:.10}
+
+.cinema-lookbook{background:#faf8f3;padding:clamp(100px,11vw,170px) clamp(25px,5.5vw,105px) clamp(110px,11vw,170px);overflow:hidden}
+.cinema-lookbook-heading{max-width:1660px;margin:0 auto 70px;display:grid;grid-template-columns:1fr minmax(200px,280px);column-gap:30px}
+.cinema-lookbook-heading .eyebrow{grid-column:1/-1;margin-bottom:25px}
+.cinema-lookbook-heading h2{font-size:clamp(5rem,7.5vw,9.5rem)}
+.cinema-lookbook-heading h2 em{font-style:italic}
+.cinema-lookbook-heading p{font-size:13px;line-height:1.9;color:#656565;align-self:end;max-width:260px;margin-bottom:10px}
+.cinema-lookbook-frames{max-width:1660px;margin:0 auto;display:grid;grid-template-columns:1.7fr .8fr;gap:clamp(15px,4vw,75px);align-items:center}
+.cinema-lookbook-frame{position:relative;overflow:hidden;background:#dfd7c9}
+.cinema-lookbook-frame img{object-fit:cover;transition:transform 1.2s var(--ease)}
+.cinema-lookbook-frame:hover img{transform:scale(1.035)}
+.cinema-lookbook-frame--large{aspect-ratio:1.6/1}
+.cinema-lookbook-frame--small{aspect-ratio:.78/1;margin-top:clamp(45px,9vw,155px)}
+.cinema-lookbook-frame span{position:absolute;left:22px;bottom:20px;font-size:9px;font-weight:600;letter-spacing:.14em;color:white;text-shadow:0 1px 10px #091b2b}
+.cinema-lookbook-frame--small img{object-position:65% center}
+
+.cinema-final{position:relative;min-height:clamp(520px,68svh,950px);color:#fff;background:#081c33;overflow:hidden;display:flex;align-items:center;isolation:isolate}
+.cinema-final>img{object-fit:cover;object-position:58% 45%;filter:brightness(.78);transition:transform 2s var(--ease)}
+.cinema-final:hover>img{transform:scale(1.02)}
+.cinema-final-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,16,28,.85),rgba(4,16,28,.30) 58%,rgba(4,16,28,.05));z-index:1}
+.cinema-final-copy{position:relative;z-index:2;padding:80px clamp(25px,8vw,150px)}
+.cinema-final-copy>span{font-size:10px;color:#d5b28d;letter-spacing:.19em}
+.cinema-final-copy h2{font:400 clamp(6.3rem,10vw,13rem)/.8 var(--font-editorial);letter-spacing:-.057em;margin:35px 0}
+.cinema-final-copy h2 em{color:#cbad84;font-weight:400}
+.cinema-final-index{position:absolute;right:5vw;bottom:33px;z-index:2;letter-spacing:.15em;font-size:10px}
+
+/* A bit more breathing room on desktop where there's height to use */
+@media(min-width:1200px) and (min-height:850px){
+ .campaign-inner{padding-top:170px}
+ .occasion-editorial{padding-top:145px;padding-bottom:180px}
+ .cinema-essentials{padding-top:170px;padding-bottom:175px}
+}
+@media(max-width:1199px){
+ .campaign-heading{font-size:clamp(5.7rem,9.1vw,9.5rem)}
+ .occasion-scene{min-height:570px}
+ .occasion-scene h3{font-size:clamp(4.2rem,6vw,7rem)}
+ .occasion-scene--smart-casual .occasion-scene-copy h3{font-size:clamp(3.8rem,5.4vw,5.5rem)}
+ .occasion-scene--weekend h3{font-size:clamp(4.7rem,6vw,7rem)}
+ .cinema-craft-body{padding:clamp(35px,5vw,70px)}
+}
+@media(max-width:950px){
+ .campaign-hero{min-height:660px}
+ .campaign-copy{width:min(680px,76vw)}
+ .campaign-heading{font-size:clamp(5.4rem,9vw,8rem)}
+ .campaign-topline{top:110px}
+ .campaign-topline span:last-child{display:none}
+ .campaign-chapters{gap:8px}
+ .campaign-chapter{width:105px}
+ .campaign-chapter-label{font-size:8px}
+ .brand-signature-strip{flex-wrap:wrap;column-gap:13px;row-gap:8px;min-height:80px}
+ .occasion-editorial-grid{grid-template-columns:1fr 1fr;gap:18px}
+ .occasion-scene{min-height:590px}
+ .occasion-scene--weekend{grid-column:1/-1;min-height:450px;margin-top:0}
+ .occasion-scene--weekend .occasion-scene-image img{object-position:center 34%}
+ .occasion-scene--weekend h3{font-size:8rem}
+ .occasion-intro .display-heading{font-size:clamp(5rem,9vw,8rem)}
+ .cinema-craft{grid-template-columns:1fr 1fr}
+ .cinema-craft-body h2{font-size:clamp(5rem,9vw,7rem)}
+ .cinema-lookbook-heading h2{font-size:clamp(4.7rem,8vw,7rem)}
+}
+@media(max-width:760px){
+ .campaign-hero{min-height:580px;max-height:950px;height:95svh}
+ .campaign-hero-image--1{object-position:68% center}
+ .campaign-hero-image--2{object-position:68% center}
+ .campaign-hero-image--3{object-position:67% center}
+ .campaign-vignette{background:linear-gradient(0deg,rgba(3,14,27,.93) 0%,rgba(3,14,27,.64) 36%,rgba(3,14,27,.08) 77%),linear-gradient(90deg,rgba(4,16,29,.2),transparent)}
+ .campaign-topline{top:95px;left:22px;right:22px;font-size:8px;letter-spacing:.17em}
+ .campaign-inner{padding:120px 23px 140px;align-items:end}
+ .campaign-copy{width:100%;max-width:580px}
+ .campaign-kicker{font-size:8px;letter-spacing:.17em;margin-bottom:17px}
+ .campaign-kicker-line{width:22px}
+ .campaign-heading{font-size:clamp(4.9rem,13vw,8.1rem);line-height:.83;letter-spacing:-.052em}
+ .campaign-heading-accent{padding-left:clamp(14px,7vw,45px)}
+ .campaign-copy>p{font-size:12px;line-height:1.7;max-width:330px;margin:18px 0 22px}
+ .campaign-primary-cta{min-width:220px;padding:14px 17px;font-size:9px}
+ .campaign-bottom{bottom:35px;left:23px;right:23px;align-items:center}
+ .campaign-scroll{display:none}
+ .campaign-chapters{width:100%;justify-content:space-between}
+ .campaign-chapter{flex:1;width:auto;gap:7px}
+ .campaign-chapter-label{display:none}
+ .campaign-play-button{flex-shrink:0;margin-top:0;width:32px;height:32px}
+ .campaign-concept-note{bottom:8px;right:20px;font-size:7px}
+ .brand-signature-strip{min-height:80px;padding:20px 10px;font-size:8px;letter-spacing:.1em;gap:8px}
+ .brand-signature-strip span:nth-last-child(-n+2){display:none}
+ .occasion-editorial{padding:90px 18px 105px}
+ .occasion-intro{flex-direction:column;align-items:start;gap:22px;margin-bottom:38px}
+ .occasion-intro .display-heading{font-size:clamp(4.5rem,12vw,7rem)}
+ .occasion-intro .eyebrow{margin-bottom:19px}
+ .occasion-intro>p{max-width:400px;margin:0}
+ .occasion-editorial-grid{grid-template-columns:1fr;gap:19px}
+ .occasion-scene{min-height:480px}
+ .occasion-scene--office{min-height:540px}
+ .occasion-scene h3{font-size:clamp(5.8rem,15vw,9rem)}
+ .occasion-scene--smart-casual{min-height:590px;border-width:12px}
+ .occasion-scene--smart-casual .occasion-scene-copy h3{font-size:clamp(5rem,13vw,8rem)}
+ .occasion-scene--weekend{grid-column:auto;min-height:490px}
+ .occasion-scene--weekend h3{font-size:clamp(6rem,17vw,10rem)}
+ .occasion-scene-copy{bottom:75px}
+ .cinema-interlude{min-height:350px;padding:82px 21px}
+ .cinema-interlude p{font-size:clamp(3.5rem,10vw,6rem)}
+ .cinema-essentials{padding:90px 21px 105px}
+ .cinema-essentials .section-heading{flex-direction:column;align-items:start;gap:30px}
+ .cinema-essentials .section-heading .display-heading{font-size:clamp(4.7rem,12vw,7.3rem)}
+ .cinema-essentials-side{gap:12px}
+ .cinema-essentials-side p{max-width:350px}
+ .cinema-essentials-note{font-size:8px;line-height:1.8}
+ .cinema-craft{grid-template-columns:1fr}
+ .cinema-craft-visual{min-height:clamp(360px,82vw,610px)}
+ .cinema-craft-body{min-height:480px;padding:70px 28px}
+ .cinema-craft-body h2{font-size:clamp(6rem,13vw,9rem)}
+ .new-homepage .brand-introduction{padding:100px 24px;gap:55px}
+ .cinema-lookbook{padding:100px 22px 105px}
+ .cinema-lookbook-heading{display:block;margin-bottom:37px}
+ .cinema-lookbook-heading h2{font-size:clamp(4.6rem,12vw,7rem);margin:21px 0}
+ .cinema-lookbook-heading p{max-width:430px;margin-top:22px}
+ .cinema-lookbook-frames{grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+ .cinema-lookbook-frame--large{grid-column:1/-1;aspect-ratio:1.18/1}
+ .cinema-lookbook-frame--small{grid-column:2;aspect-ratio:.82/1;margin-top:-20px}
+ .cinema-lookbook-frame span{font-size:8px;left:12px;bottom:13px}
+ .cinema-final{min-height:620px}
+ .cinema-final>img{object-position:72% center}
+ .cinema-final-overlay{background:linear-gradient(0deg,rgba(4,16,28,.91),rgba(4,16,28,.25) 78%)}
+ .cinema-final{align-items:end}
+ .cinema-final-copy{padding:80px 24px 85px}
+ .cinema-final-copy>span{font-size:9px}
+ .cinema-final-copy h2{font-size:clamp(5.6rem,14vw,8.5rem)}
+}
+@media(max-width:430px){
+ .campaign-hero{min-height:615px;max-height:850px}
+ .campaign-heading{font-size:clamp(4.25rem,13vw,5.8rem)}
+ .campaign-copy>p{max-width:300px}
+ .campaign-topline{font-size:7px}
+ .campaign-hero-image--1{object-position:69% center}
+ .brand-signature-strip{font-size:7px;letter-spacing:.065em}
+ .occasion-editorial{padding-inline:12px}
+ .occasion-intro{padding-inline:8px}
+ .occasion-intro .display-heading{font-size:clamp(4.1rem,12.4vw,5.8rem)}
+ .occasion-scene--office{min-height:485px}
+ .occasion-scene--smart-casual{min-height:530px}
+ .occasion-scene--weekend{min-height:470px}
+ .occasion-scene h3,.occasion-scene--weekend h3{font-size:clamp(5.4rem,16vw,7.6rem)}
+ .occasion-scene--smart-casual .occasion-scene-copy h3{font-size:clamp(4.5rem,13vw,6.5rem)}
+ .occasion-scene-copy{left:22px;right:16px}
+ .cinema-essentials{padding-inline:15px}
+ .cinema-essentials .section-heading .display-heading{font-size:clamp(4.4rem,11.8vw,6rem)}
+ .cinema-interlude p{font-size:clamp(3.3rem,10.6vw,5rem)}
+ .cinema-craft-body h2{font-size:clamp(5.4rem,14vw,7rem)}
+ .cinema-lookbook{padding-inline:16px}
+ .cinema-lookbook-heading h2{font-size:clamp(4.3rem,11.8vw,6rem)}
+ .cinema-final-copy h2{font-size:clamp(5rem,13.2vw,7rem)}
+}
+@media(prefers-reduced-motion:reduce){
+ .campaign-hero-image{transition:none;transform:none;will-change:auto}
+ .campaign-copy{animation:none}
+ .campaign-scroll svg{animation:none}
+ .occasion-scene,.occasion-scene-image img,.cinema-lookbook-frame img,.cinema-craft-visual img,.cinema-final>img{transition:none}
+}
+/* Keep the light Smart Casual card's heading on its ivory caption panel on narrow phones. */
+@media(max-width:760px){
+ .occasion-scene--smart-casual .occasion-scene-image{inset:0 0 42%}
+ .occasion-scene--smart-casual .occasion-scene-copy{bottom:25px}
+ .occasion-scene--smart-casual .occasion-scene-copy h3{font-size:clamp(4rem,11.8vw,6rem)}
+}
+
+
+/* HARLEN WEST | Mobile Cinema + Reliable Chapters v6
+   Studio Release after Cinematic Polish v5; visual refinements limited to homepage.
+*/
+
+/* Real <picture> elements enable independently art-directed mobile crops.
+   Progressive enhancement: chapter one is visible before hydration. */
+.new-homepage .campaign-hero-picture {
+  position:absolute; inset:0; display:block;
+  opacity:0; transform:scale(1.055) translateZ(0);
+  transition:opacity 1.4s cubic-bezier(.32,.02,.15,1),transform 8.5s linear;
+  pointer-events:none; backface-visibility:hidden;
+}
+.new-homepage .campaign-hero-picture .campaign-picture-image {
+  width:100%;height:100%;object-fit:cover;object-position:center center;
+}
+.new-homepage .campaign-hero-picture.is-active {opacity:1;transform:scale(1.005) translateZ(0)}
+.new-homepage .campaign-hero[data-mounted='false'] .campaign-hero-picture.is-active,
+.new-homepage .campaign-hero[data-mounted='false'] .campaign-copy.is-active {
+  opacity:1;visibility:visible;transform:none;transition:none;
+}
+.new-homepage .campaign-hero[data-mounted='false'] .campaign-copy.is-active .campaign-heading-line {
+  opacity:1;transform:none;transition:none;
+}
+/* Decouple image transition from old image class rules in v5. */
+.new-homepage .campaign-hero-picture.campaign-hero-image--1,
+.new-homepage .campaign-hero-picture.campaign-hero-image--2,
+.new-homepage .campaign-hero-picture.campaign-hero-image--3 {object-position:initial}
+
+/* Text and imagery retain focus at all aspect ratios. */
+@media (min-width:761px) {
+  .new-homepage .campaign-copy-stage {width:min(710px,57vw)}
+  .new-homepage .campaign-heading {font-size:clamp(3.7rem,5.8vw,7.2rem);line-height:.96}
+  .new-homepage .campaign-hero-picture.campaign-hero-image--3 .campaign-picture-image {object-position:50% center}
+}
+
+/* Full composition on mobile: use portrait-specific source rather than cropping
+   a desktop-wide frame to the right edge (which cut off the face). */
+@media (max-width:760px) {
+  .new-homepage .campaign-hero {height:100svh;min-height:650px;max-height:1100px}
+  .new-homepage .campaign-hero-picture .campaign-picture-image {object-position:50% 48%}
+  .new-homepage .campaign-hero-picture.campaign-hero-image--3 .campaign-picture-image {object-position:center 38%}
+  .new-homepage .campaign-vignette {
+    background:linear-gradient(0deg,rgba(3,12,23,.94) 0%,rgba(3,12,23,.82) 18%,rgba(3,12,23,.40) 49%,rgba(3,12,23,.12) 80%),linear-gradient(90deg,rgba(4,14,26,.20),transparent 78%);
+  }
+  .new-homepage .campaign-inner {padding:108px 24px 134px;align-items:end}
+  .new-homepage .campaign-copy-stage {width:100%;max-width:430px}
+  .new-homepage .campaign-heading {font-size:clamp(2.75rem,10vw,4.45rem);line-height:1;letter-spacing:-.035em;white-space:normal}
+  .new-homepage .campaign-heading>span {white-space:normal}
+  .new-homepage .campaign-heading-accent {padding-left:8px}
+  .new-homepage .campaign-copy>p {max-width:310px;font-size:12px;line-height:1.65;margin:16px 0 20px}
+  .new-homepage .campaign-kicker {font-size:8px;line-height:1.6;margin-bottom:12px}
+  .new-homepage .campaign-topline {top:99px;left:24px;right:24px}
+  .new-homepage .campaign-bottom {bottom:37px;left:24px;right:24px}
+  .new-homepage .campaign-chapters {gap:9px}
+  .new-homepage .campaign-chapter {min-width:0}
+  .new-homepage .campaign-chapter-number {font-size:9px}
+  .new-homepage .campaign-chapter-track {height:2px}
+  .new-homepage .campaign-concept-note {display:none}
+  .new-homepage .campaign-primary-cta {min-width:0;max-width:100%;font-size:9px;padding:14px 17px}
+}
+@media (max-width:390px) {
+  .new-homepage .campaign-heading {font-size:clamp(2.53rem,9.4vw,3.62rem)}
+  .new-homepage .campaign-inner {padding-left:22px;padding-right:22px}
+  .new-homepage .campaign-bottom {left:22px;right:22px}
+}
+@media (max-height:740px) and (max-width:760px) {
+  .new-homepage .campaign-hero {min-height:620px}
+  .new-homepage .campaign-inner {padding-bottom:111px}
+  .new-homepage .campaign-heading {font-size:clamp(2.42rem,9.1vw,3.8rem)}
+}
+
+/* Completed three-photo editorial story: tall campaign on left, two companion
+   frames on right. Mobile: wide frame then two balanced, side-by-side portraits. */
+.new-homepage .cinema-lookbook-frames {
+  display:grid;
+  grid-template-columns:minmax(0,1.65fr) minmax(0,.86fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,1.8vw,25px);
+  align-items:stretch;
+}
+.new-homepage .cinema-lookbook-frame--large {
+  grid-column:1;grid-row:1 / span 2;
+  aspect-ratio:auto;min-height:clamp(460px,48vw,780px);
+}
+.new-homepage .cinema-lookbook-frame--small,
+.new-homepage .cinema-lookbook-frame--third {
+  grid-column:2;aspect-ratio:auto;min-height:0;margin-top:0;
+}
+.new-homepage .cinema-lookbook-frame--small {grid-row:1}
+.new-homepage .cinema-lookbook-frame--third {grid-row:2}
+.new-homepage .cinema-lookbook-frame--large img {object-position:60% center}
+.new-homepage .cinema-lookbook-frame--small img {object-position:61% center}
+.new-homepage .cinema-lookbook-frame--third img {object-position:center 34%}
+.new-homepage .cinema-lookbook-frame::after {content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,rgba(3,14,27,.38),transparent);pointer-events:none}
+.new-homepage .cinema-lookbook-frame span {z-index:1}
+@media (max-width:760px) {
+  .new-homepage .cinema-lookbook-frames {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:12px}
+  .new-homepage .cinema-lookbook-frame--large {grid-column:1/-1;grid-row:1;aspect-ratio:1.08/1;min-height:0}
+  .new-homepage .cinema-lookbook-frame--small {grid-column:1;grid-row:2;aspect-ratio:.8/1;min-height:0}
+  .new-homepage .cinema-lookbook-frame--third {grid-column:2;grid-row:2;aspect-ratio:.8/1;min-height:0}
+  .new-homepage .cinema-lookbook-frame span {left:11px;bottom:11px;font-size:7px;line-height:1.4;letter-spacing:.08em;max-width:90%}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .new-homepage .campaign-hero-picture,.new-homepage .campaign-copy,.new-homepage .campaign-heading-line {animation:none!important;transition:none!important;transform:none!important}
+  .new-homepage .campaign-hero-picture.is-active {opacity:1}
+  .new-homepage .campaign-hero-picture:not(.is-active) {opacity:0}
+}
+
+
+/* HARLEN WEST consolidated release — v5-compatible cinematic presentation
+   Earlier v5 patch archive was not available for reconstruction. These rules
+   keep the v6/v8 interactive hero readable and provide unified occasion cards. */
+.new-homepage .campaign-copy-stage{position:relative;isolation:isolate;width:min(710px,57vw);height:clamp(360px,56vh,610px)}
+.new-homepage .campaign-copy{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(22px);animation:none;transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1),visibility 0s linear .9s}
+.new-homepage .campaign-copy.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);transition:opacity .95s cubic-bezier(.22,1,.36,1) .1s,transform .95s cubic-bezier(.22,1,.36,1) .1s,visibility 0s}
+.new-homepage .campaign-heading{font-size:clamp(3.65rem,5.8vw,7.3rem);font-weight:400;line-height:.96;letter-spacing:-.043em;text-transform:uppercase}
+.new-homepage .campaign-heading>span{display:block}
+.new-homepage .campaign-heading-accent{font-style:normal;color:#cfa977;padding-left:clamp(12px,2.4vw,34px)}
+.new-homepage .campaign-heading-line{display:block;opacity:0;transform:translateY(15px);transition:opacity .7s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.new-homepage .campaign-copy.is-active .campaign-heading-line{opacity:1;transform:none}
+.new-homepage .campaign-copy.is-active .campaign-heading>span:nth-child(2) .campaign-heading-line{transition-delay:.12s}
+.new-homepage .campaign-copy.is-active .campaign-heading>span:nth-child(3) .campaign-heading-line{transition-delay:.24s}
+.new-homepage .campaign-kicker{margin-bottom:clamp(18px,3vh,32px)}
+.new-homepage .occasion-scene{border:0;margin-top:0;min-height:clamp(500px,42vw,750px)}
+.new-homepage .occasion-scene--smart-casual{color:#fff;background:#8b978d}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-image{inset:0}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-image img{filter:saturate(1) contrast(1.06);object-position:55% center}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-scrim{display:block;background:linear-gradient(0deg,rgba(7,21,32,.85),transparent 70%),linear-gradient(90deg,rgba(6,24,35,.23),transparent 65%)}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-copy{bottom:75px;left:clamp(23px,2.65vw,48px);right:25px}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-copy h3{font-size:clamp(3.2rem,5.4vw,6.4rem);margin:18px 0 19px}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-copy p{margin-bottom:25px}
+.new-homepage .occasion-scene--smart-casual .occasion-scene-bottom{display:block}
+.new-homepage .occasion-scene h3{font-size:clamp(3rem,5vw,6.35rem);line-height:.92;letter-spacing:-.038em;text-transform:uppercase;font-style:normal}
+.new-homepage .occasion-scene--weekend h3{font-style:italic}
+@media(max-width:950px){
+ .new-homepage .campaign-copy-stage{width:min(660px,75vw);height:min(55vh,560px)}
+ .new-homepage .occasion-scene{min-height:540px}
+ .new-homepage .occasion-scene--weekend{min-height:450px}
+}
+@media(max-width:760px){
+ .new-homepage .campaign-copy-stage{width:100%;max-width:430px;height:clamp(335px,53svh,500px)}
+ .new-homepage .campaign-copy{justify-content:flex-end;padding-bottom:0}
+ .new-homepage .campaign-heading{font-size:clamp(2.65rem,10vw,4.2rem);line-height:1;letter-spacing:-.035em}
+ .new-homepage .campaign-heading-accent{padding-left:8px}
+ .new-homepage .occasion-scene{min-height:510px}
+ .new-homepage .occasion-scene--smart-casual .occasion-scene-copy{bottom:75px}
+ .new-homepage .occasion-scene h3{font-size:clamp(3.3rem,12vw,5.2rem)}
+}
+@media(max-width:390px){.new-homepage .campaign-copy-stage{height:clamp(325px,50svh,470px)}.new-homepage .campaign-heading{font-size:clamp(2.5rem,9.35vw,3.55rem)}}
+@media(prefers-reduced-motion:reduce){
+ .new-homepage .campaign-copy,.new-homepage .campaign-heading-line{transition:none!important;transform:none!important}
+ .new-homepage .campaign-copy.is-active,.new-homepage .campaign-copy.is-active .campaign-heading-line{opacity:1}
+}
+
+/* HARLEN WEST / Final editorial typography pass, 2026.
+   Cohesive uppercase display hierarchy; moderate sizing at 16:10, wide, and mobile. */
+.new-homepage .campaign-copy-stage{width:min(650px,49vw);max-height:510px}
+.new-homepage .campaign-heading{font-size:clamp(3.55rem,5.05vw,6.4rem);line-height:.99;letter-spacing:-.028em;font-weight:400;text-transform:uppercase;text-wrap:balance}
+.new-homepage .campaign-heading-accent{padding-left:clamp(10px,1.5vw,25px);color:#d7b17b}
+.new-homepage .campaign-copy>p{max-width:350px;line-height:1.7;margin:18px 0 24px}
+.new-homepage .campaign-primary-cta{align-self:flex-start;width:max-content;max-width:100%;min-width:0;padding:15px 23px;gap:42px}
+.new-homepage .occasion-intro .display-heading{font-size:clamp(2.9rem,4.4vw,5.45rem);line-height:1.03;letter-spacing:-.028em;text-transform:uppercase}
+.new-homepage .occasion-intro .display-heading em{font-style:normal}
+.new-homepage .occasion-intro>p{max-width:310px;line-height:1.8}
+.new-homepage .occasion-scene h3,.new-homepage .occasion-scene--smart-casual h3,.new-homepage .occasion-scene--weekend h3{font-size:clamp(2.7rem,3.7vw,4.55rem);line-height:.98;letter-spacing:-.018em;font-style:normal;text-transform:uppercase}
+.new-homepage .occasion-scene{min-height:clamp(430px,36vw,610px)}
+.new-homepage .occasion-scene-copy{bottom:69px}
+.new-homepage .cinema-interlude{min-height:clamp(290px,26vw,440px);padding:clamp(60px,6.5vw,100px) 28px}
+.new-homepage .cinema-interlude p{font-size:clamp(2.9rem,4.4vw,5.5rem);line-height:1.06;letter-spacing:-.03em;text-transform:uppercase;max-width:24ch}
+.new-homepage .cinema-interlude p em{font-style:normal}
+.new-homepage .cinema-essentials{padding-top:clamp(85px,9vw,145px);padding-bottom:clamp(85px,9vw,145px)}
+.new-homepage .cinema-essentials .section-heading .display-heading{font-size:clamp(3rem,4.65vw,5.75rem);line-height:1.02;letter-spacing:-.028em;text-transform:uppercase}
+.new-homepage .cinema-essentials .section-heading em{font-style:normal}
+.new-homepage .cinema-essentials-side{max-width:265px}
+.new-homepage .cinema-craft-body h2{font-size:clamp(3rem,4.9vw,5.7rem);line-height:1.02;text-transform:uppercase}
+.new-homepage .cinema-craft-body h2 em{font-style:normal}
+.new-homepage .cinema-lookbook-heading h2{font-size:clamp(3rem,4.65vw,5.75rem);line-height:1.05;text-transform:uppercase}
+.new-homepage .cinema-lookbook-heading h2 em{font-style:normal}
+.new-homepage .cinema-final-copy h2{font-size:clamp(3.1rem,5.8vw,7rem);line-height:1.04;text-transform:uppercase}
+.new-homepage .cinema-final-copy h2 em{font-style:normal}
+.new-homepage .brand-introduction__title{font-size:clamp(3.1rem,4.65vw,5.4rem);line-height:1.06}
+.new-homepage .occasion-scene--smart-casual{border:0;margin:0}
+@media(min-width:1250px) and (max-height:900px){
+ .new-homepage .campaign-inner{padding-top:120px;padding-bottom:80px}
+ .new-homepage .campaign-copy-stage{height:clamp(340px,48svh,510px)}
+ .new-homepage .campaign-heading{font-size:clamp(3.4rem,4.9vw,5.9rem)}
+}
+@media(max-width:950px){
+ .new-homepage .campaign-copy-stage{width:min(610px,66vw)}
+ .new-homepage .occasion-scene h3{font-size:clamp(2.7rem,5vw,4rem)}
+}
+@media(max-width:760px){
+ .new-homepage .campaign-copy-stage{width:100%;max-width:380px;height:clamp(315px,48svh,475px)}
+ .new-homepage .campaign-heading{font-size:clamp(2.45rem,10vw,3.75rem);line-height:1.025;letter-spacing:-.025em}
+ .new-homepage .campaign-kicker{letter-spacing:.13em}
+ .new-homepage .campaign-heading-accent{padding-left:6px}
+ .new-homepage .campaign-primary-cta{align-self:flex-start;min-width:0;width:auto;max-width:100%;padding:13px 16px;gap:22px}
+ .new-homepage .campaign-copy>p{font-size:12px;margin:14px 0 19px}
+ .new-homepage .occasion-intro .display-heading{font-size:clamp(2.45rem,9vw,3.65rem);line-height:1.07}
+ .new-homepage .occasion-scene{min-height:465px}
+ .new-homepage .occasion-scene h3,.new-homepage .occasion-scene--smart-casual h3,.new-homepage .occasion-scene--weekend h3{font-size:clamp(2.85rem,10vw,4.15rem)}
+ .new-homepage .cinema-interlude{min-height:280px;padding:65px 20px}
+ .new-homepage .cinema-interlude p{font-size:clamp(2.1rem,8.1vw,3.7rem);line-height:1.12}
+ .new-homepage .cinema-essentials .section-heading .display-heading{font-size:clamp(2.5rem,8.6vw,4rem);line-height:1.08}
+ .new-homepage .cinema-craft-body h2{font-size:clamp(2.6rem,9vw,4.15rem)}
+ .new-homepage .cinema-lookbook-heading h2{font-size:clamp(2.65rem,9vw,4.1rem)}
+ .new-homepage .cinema-final-copy h2{font-size:clamp(3rem,10vw,5rem)}
+ .new-homepage .brand-introduction__title{font-size:clamp(2.6rem,9vw,4rem)}
+}
+@media(max-width:390px){.new-homepage .campaign-heading{font-size:clamp(2.3rem,9.3vw,3.45rem)}}

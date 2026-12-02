@@ -1,0 +1,76 @@
+name: HARLEN WEST Quality Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Tests, lint, typecheck, build, browser smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      HW_CATALOG_SOURCE: demo
+      HW_ENABLE_CHECKOUT: 'false'
+      HW_ENABLE_PAYHERE: 'false'
+      HW_ENABLE_INDEXING: 'false'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies from lockfile
+        run: npm ci
+      - name: Run project tests
+        run: npm test
+      - name: Run release verifier
+        run: npm run verify:release
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
+      - name: Install browser test runner (no lockfile changes)
+        run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - name: Install Chromium dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Start production server and run browser checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3000 > /tmp/harlen-next.log 2>&1 &
+          APP_PID=$!
+          trap 'kill "$APP_PID" 2>/dev/null || true; tail -60 /tmp/harlen-next.log' EXIT
+          for i in {1..60}; do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:3000/; then
+              break
+            fi
+            if ! kill -0 "$APP_PID" 2>/dev/null; then
+              echo 'Next.js server exited unexpectedly'
+              exit 1
+            fi
+            sleep 2
+          done
+          curl --fail --silent --output /dev/null http://127.0.0.1:3000/
+          npx playwright test tests/e2e/storefront.spec.cjs --workers=1 --reporter=line
+      - name: ESLint validation
+        run: npm run lint
+      - name: Upload browser test reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-artifacts
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

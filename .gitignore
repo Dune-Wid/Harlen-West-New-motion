@@ -1,0 +1,30 @@
+node_modules
+.next
+out
+build
+.env*
+!.env.example
+.DS_Store
+*.log
+*.tsbuildinfo
+coverage
+.vercel
+.wrangler
+
+
+# Local backups and patch files
+/.hw-backups/
+/hw-*/
+/*.zip
+
+# Local build outputs
+/node_modules/
+/.next/
+/coverage/
+
+# Sensitive configuration and credentials
+.env*
+!.env.example
+*.pem
+*.p12
+*.key

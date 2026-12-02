@@ -1,0 +1,69 @@
+/* HARLEN WEST Phase 3C.3 only: protected inventory screens and admin CTA contrast. */
+/* Phase 3B admin.css applies .hw-admin-root a{color:inherit} at higher specificity.
+   This specific rule keeps the Add Product text visible BEFORE hover. */
+.hw-admin-root a.hw-catalog-button--navy,
+.hw-admin-root a.hw-catalog-button--navy:visited,
+.hw-admin-root a.hw-catalog-button--navy:hover,
+.hw-admin-root a.hw-catalog-button--navy:focus-visible { color:#fffefa; }
+.hw-admin-root a.hw-catalog-button--navy { background:#0b233d; border:1px solid #0b233d; }
+.hw-admin-root a.hw-catalog-button--navy:hover { background:#254260; border-color:#254260; }
+.hw-admin-root :is(a,button).hw-catalog-button:focus-visible,
+.hw-admin-root :is(a,button).hw-inventory-button:focus-visible { outline:3px solid #c29b65;outline-offset:3px; }
+.hw-admin-root .hw-admin-primary { color:#fffefa; }
+.hw-admin-root .hw-admin-primary:hover { color:#fffefa; }
+
+.hw-inventory-minor-link{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.13em;color:#17334a!important;text-decoration:none;white-space:nowrap}
+.hw-inventory-minor-link:hover{text-decoration:underline}
+.hw-inventory-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 18px}
+.hw-inventory-stats>div{background:#fffefa;border:1px solid #dedbd3;min-width:0;min-height:134px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.hw-inventory-stats span{display:flex;align-items:center;gap:8px;color:#60717e;font-size:10px;font-weight:700;letter-spacing:.13em}
+.hw-inventory-stats svg{color:#b68b58}
+.hw-inventory-stats strong{font:500 38px/1.05 var(--font-editorial,Georgia,serif);color:#0b233d}
+.hw-inventory-stats small{font-size:11px;color:#8a9094}
+.hw-inventory-panel,.hw-inventory-editor{margin-bottom:18px}
+.hw-inventory-section-head{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #e3ded5;margin-bottom:21px;padding-bottom:19px}
+.hw-inventory-section-head h2{font:500 clamp(28px,3vw,38px)/1.1 var(--font-editorial,Georgia,serif);margin:7px 0 0;color:#0b233d}
+.hw-inventory-section-head>p,.hw-inventory-section-head>div>p{font-size:12px;color:#758087;margin:8px 0 0}
+.hw-inventory-filters{display:flex;align-items:flex-end;gap:11px;flex-wrap:wrap;margin-bottom:18px}
+.hw-inventory-filters label,.hw-inventory-form label,.hw-inventory-threshold-form label{font:700 10px/1.5 var(--font-interface,Arial,sans-serif);letter-spacing:.09em;color:#4b5f6e}
+.hw-inventory-filters label:first-child{flex:3;min-width:200px}
+.hw-inventory-filters label:nth-child(2){flex:1;min-width:160px}
+.hw-inventory-filters input,.hw-inventory-filters select,.hw-inventory-form input,.hw-inventory-form select,.hw-inventory-threshold-form input{width:100%;min-height:45px;margin-top:8px;border:1px solid #d7d2c9;border-radius:0;background:white;color:#10273e;padding:11px 12px;font:400 12px/1.45 var(--font-interface,Arial,sans-serif)}
+.hw-inventory-filters :is(input,select):focus-visible,.hw-inventory-form :is(input,select):focus-visible,.hw-inventory-threshold-form input:focus-visible{outline:2px solid #b68b58;outline-offset:2px}
+.hw-inventory-button{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:12px 18px;cursor:pointer;font:700 10px/1.2 var(--font-interface,Arial,sans-serif);letter-spacing:.11em;white-space:nowrap;border:1px solid #0b233d}
+.hw-admin-root button.hw-inventory-button--primary{color:#fffefa;background:#0b233d}
+.hw-admin-root button.hw-inventory-button--primary:hover{background:#254260;color:#fffefa}
+.hw-admin-root button.hw-inventory-button--outline{color:#0b233d;background:#fffefa}
+.hw-admin-root button.hw-inventory-button--outline:hover{background:#f2e9df}
+.hw-inventory-product-title{font-size:12px;display:block;min-width:180px}
+.hw-inventory-table{min-width:850px}
+.hw-inventory-table td{white-space:nowrap}
+.hw-inventory-table td:first-child{white-space:normal}
+.hw-inventory-table code{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:0}
+.hw-inventory-table td small{display:block;color:#7d868e;font-size:10px;margin-top:7px}
+.hw-inventory-status{display:inline-flex;align-items:center;padding:7px 10px;font-size:9px;font-weight:700;letter-spacing:.1em}
+.hw-inventory-status--ok{background:#ecf6ef;color:#3f7251}
+.hw-inventory-status--low{background:#fff4dc;color:#9c682c}
+.hw-inventory-status--out{background:#f9e8e6;color:#984a40}
+.hw-inventory-row-link{display:inline-flex;gap:6px;align-items:center;font-size:10px;color:#0c3254!important;letter-spacing:.12em;font-weight:700}
+.hw-inventory-row-link:hover{text-decoration:underline}
+.hw-inventory-empty,.hw-inventory-note{font-size:12px!important;color:#73818b;margin:20px 0 0}
+.hw-inventory-editor-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,1fr);gap:26px}
+.hw-inventory-form{display:grid;grid-template-columns:1fr;gap:18px;align-content:start;max-width:560px}
+.hw-inventory-help{font-size:11px!important;color:#758087!important;margin:-10px 0 0}
+.hw-inventory-control-box{border:1px solid #e3ddd2;background:#f9f5ef;padding:24px;align-self:start}
+.hw-inventory-control-box h3{font-size:11px;letter-spacing:.12em;margin:0 0 15px}
+.hw-inventory-control-box dl{margin:0 0 22px}
+.hw-inventory-control-box dl>div{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #e0d9ce;font-size:12px}
+.hw-inventory-control-box dt{color:#657582}.hw-inventory-control-box dd{margin:0;font-weight:700}
+.hw-inventory-threshold-form{display:flex;gap:12px;flex-direction:column;align-items:stretch}
+.hw-inventory-threshold-form input{max-width:200px}
+.hw-inventory-message{padding:14px 19px;margin-bottom:20px;background:#eaf6ee;border-left:3px solid #638b72;font-size:12px;color:#235238}
+.hw-inventory-message--error{background:#faebe7;color:#933f35;border-color:#ba6755}
+@media(max-width:1000px){.hw-inventory-editor-grid{grid-template-columns:1fr}.hw-inventory-stats>div{padding:17px}}
+@media(max-width:620px){.hw-inventory-stats{grid-template-columns:1fr;gap:9px}.hw-inventory-stats>div{min-height:110px}.hw-inventory-filters label:first-child,.hw-inventory-filters label:nth-child(2){min-width:100%;flex:auto}.hw-inventory-filters button{width:100%}.hw-inventory-section-head{align-items:flex-start;flex-direction:column}.hw-inventory-panel,.hw-inventory-editor{padding:19px 15px}}
+
+/* HARLEN WEST Phase 3C.3a — immediately visible stock editor. */
+.hw-inventory-editor { scroll-margin-top: 110px; }
+.hw-inventory-editor:target { border-color: #c19a63; box-shadow: 0 0 0 1px #c19a63; }
+@media (max-width: 620px) { .hw-inventory-editor { scroll-margin-top: 76px; } }

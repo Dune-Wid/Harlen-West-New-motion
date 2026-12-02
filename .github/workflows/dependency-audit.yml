@@ -1,0 +1,68 @@
+name: HARLEN WEST Dependency Audit (report only)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit production and development dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Audit all dependencies
+        shell: bash
+        run: npm audit --json > audit-all.json || true
+      - name: Audit production dependencies only
+        shell: bash
+        run: npm audit --omit=dev --json > audit-production.json || true
+      - name: Report advisory summary
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          for (const [label,file] of [['All dependencies','audit-all.json'],['Production dependencies','audit-production.json']]) {
+            const report=JSON.parse(readFileSync(file,'utf8'));
+            console.log('\n=== '+label+' ===');
+            if (report.error) {
+              console.error('npm audit error: '+JSON.stringify(report.error));
+              process.exitCode=1;
+              continue;
+            }
+            console.log('Severity counts: '+JSON.stringify(report.metadata?.vulnerabilities ?? {}));
+            if (label === 'Production dependencies') {
+              const counts = report.metadata?.vulnerabilities ?? {};
+              if ((counts.high ?? 0) + (counts.critical ?? 0) > 0) {
+                console.error('Production dependency audit found HIGH or CRITICAL vulnerabilities.');
+                process.exitCode = 1;
+              }
+            }
+            for (const [name,entry] of Object.entries(report.vulnerabilities ?? {}).sort(([a],[b])=>a.localeCompare(b))) {
+              const advisory=(entry.via??[]).filter(v=>typeof v==='object').map(v=>({title:v.title,url:v.url,range:v.range}));
+              console.log(JSON.stringify({name,severity:entry.severity,isDirect:entry.isDirect,range:entry.range,fixAvailable:entry.fixAvailable,via:advisory}));
+            }
+          }
+          NODE
+      - name: Upload full npm audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harlen-west-dependency-audit
+          path: |
+            audit-all.json
+            audit-production.json
+          retention-days: 14
