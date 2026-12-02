@@ -59,3 +59,11 @@ Keep LKR amounts as **integers in minor units or a consistent decimal representa
 ## Hosting decision gate
 
 Default development is standard Next.js to preserve portability. Cloudflare Workers with vinext is an option, but its compatibility and free-tier constraints require testing for the exact payment callbacks, PostgreSQL client, admin authentication and runtime features. Avoid committing to the provider until the checkout integration proof-of-concept passes.
+
+## Motion Edition
+
+The homepage renders a campaign shell and streams featured catalogue content. Storefront styling lives in `src/app/motion-edition.css`. Customer overlays share a native dialog with focus restoration. Search uses the existing catalogue API and shows explicit unavailable states. Product cards and detail pages share the original catalogue model. Shelf filters are encoded in the URL.
+
+The craft illustration uses a separate client chunk below the fold. Three.js is requested only after enabling the study. The primary image, product information and checkout markup render independently of the canvas.
+
+Administration, database migrations, order and payment modules remain on the RC3 contracts. Browser test fixtures are isolated local servers.
