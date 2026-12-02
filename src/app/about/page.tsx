@@ -1,3 +1,24 @@
-import Image from 'next/image';import Link from 'next/link';import { Header } from '@/components/header';import { Footer } from '@/components/footer';import { ArrowRight } from 'lucide-react';
-export const metadata={title:'Our Story'};
-export default function About(){return <><Header/><main className="about-page"><div className="about-photo"><Image src="/images/hero.webp" width={1648} height={1024} unoptimized alt="HARLEN WEST concept campaign image"/></div><div className="about-copy"><span className="eyebrow">OUR DIRECTION</span><h1 className="display-heading">A higher standard<br/>of everyday style.</h1><p>HARLEN WEST is being developed as a Sri Lankan premium menswear label, built around refined design, a confident silhouette and considered details.</p><p>Our first collection focuses on versatile shirts for the office, smart casual occasions and weekends. This page will be updated with verified brand and product information before launch.</p><Link href="/shop" className="editorial-link">DISCOVER THE COLLECTION <ArrowRight size={18}/></Link></div></main><Footer/></>}
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { Header } from '@/components/header';
+import { Footer } from '@/components/footer';
+
+export const metadata = { title: 'Our Story' };
+
+export default function About() {
+  return (
+    <><Header /><main className="edition-about" id="storefront-main">
+      <div className="edition-about-photo">
+        <Image src="/images/campaign/portrait-white.webp" alt="White shirt in the HARLEN WEST concept campaign" fill sizes="(max-width: 690px) 100vw, 52vw" preload />
+        <small>Concept campaign imagery</small>
+      </div>
+      <div className="about-copy">
+        <h1 className="display-heading">Confidence, without the noise.</h1>
+        <p>HARLEN WEST is a menswear label taking shape in Sri Lanka, built around a confident silhouette and considered details.</p>
+        <p>The first collection focuses on versatile shirts for the office, smart casual occasions, and weekends.</p>
+        <Link href="/shop" className="edition-text-link">Discover the collection <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </div>
+    </main><Footer /></>
+  );
+}

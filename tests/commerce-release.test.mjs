@@ -26,7 +26,7 @@ test('indexing and checkout disabled by default in example environment',()=>{
  const env=read('.env.example');assert.match(env,/HW_ENABLE_CHECKOUT=false/);assert.match(env,/HW_ENABLE_INDEXING=false/);assert.match(env,/HW_ENABLE_PAYHERE=false/);
 });
 test('homepage responsive typography scales down on phones',()=>{
- const css=read('src/app/cinematic.css');assert.match(css,/Final editorial typography pass/);assert.match(css,/max-width:760px/);
+ const css=read('src/app/motion-edition.css');assert.match(css,/@media \(max-width: 760px\)[\s\S]*?\.edition-hero h1 \{ font-size: clamp\(/);
 });
 test('public policy pages display owner-supplied terms or an explicit pending state',()=>{
  for(const p of ['shipping','returns','privacy','terms']){const src=read(`src/app/${p}/page.tsx`);assert.match(src,/PolicyPage/);}

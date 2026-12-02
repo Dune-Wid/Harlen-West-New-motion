@@ -1,6 +1,20 @@
 'use client';
+
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { useStore } from './store-provider';
+import { ArrowUpRight } from 'lucide-react';
 import { ProductCard } from './product-card';
-export function WishlistGrid(){const {wishIds,catalog}=useStore();const items=catalog.filter(p=>wishIds.includes(p.id));return <section className="section-container minimalist-page"><span className="eyebrow">YOUR EDIT</span><h1 className="display-heading">Saved shirts.</h1>{items.length?<div className="shop-products-grid wishlist-grid">{items.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="empty-state"><p>No shirts saved yet. Use the heart on any shirt to add it here.</p><Link href="/shop" className="button button--dark">EXPLORE SHIRTS <ArrowRight size={17}/></Link></div>}</section>}
+import { useStore } from './store-provider';
+
+export function WishlistGrid() {
+  const { wishIds, catalog, catalogStatus } = useStore();
+  const saved = wishIds.flatMap(id => catalog.find(product => product.id === id) ?? []);
+
+  return (
+    <section className="section-container minimalist-page">
+      <div className="section-heading edition-commerce-heading"><h1 className="display-heading">Wishlist.</h1><Link href="/shop" className="edition-text-link">Continue shopping <ArrowUpRight size={17} aria-hidden="true" /></Link></div>
+      {catalogStatus === 'loading' ? <p role="status">Loading saved shirts…</p> : catalogStatus === 'error' ? <p role="alert">Your saved shirts will be available when the catalogue reconnects.</p> : saved.length ? (
+        <div className="featured-grid">{saved.map(product => <ProductCard key={product.id} product={product} />)}</div>
+      ) : <div className="empty-state"><p>Use the heart on a shirt to save it here.</p></div>}
+    </section>
+  );
+}

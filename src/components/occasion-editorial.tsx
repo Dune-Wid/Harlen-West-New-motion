@@ -2,21 +2,47 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
-const cards = [
-  {label:'Office',slug:'office',figure:'01',eyebrow:'THE MODERN PROFESSIONAL',caption:'For the days you mean business.',tag:'COMPOSED. CONSIDERED. CONFIDENT.',image:'/images/campaign/office-editorial.webp',alt:'Pale shirt with tailored trousers in architectural afternoon light'},
-  {label:'Smart Casual',slug:'smart-casual',figure:'02',eyebrow:'THE EVERYDAY EDIT',caption:'Polished, without trying too hard.',tag:'FROM DAYLIGHT TO AFTER HOURS.',image:'/images/campaign/smart-editorial.webp',alt:'Relaxed blue shirt in a warm urban setting'},
-  {label:'Weekend',slug:'weekend',figure:'03',eyebrow:'THE OFF-DUTY WARDROBE',caption:'Less structure. More living.',tag:'UNWIND, WITHOUT UNDOING.',image:'/images/campaign/weekend-editorial.webp',alt:'Relaxed striped shirt worn with sunglasses'},
-] as const;
+export const occasionScenes = {
+  office: {
+    label: 'Office',
+    image: '/images/campaign/office-editorial.webp',
+    alt: 'Pale shirt and tailored trousers in architectural afternoon light',
+    caption: 'For the working day.',
+  },
+  'smart-casual': {
+    label: 'Smart Casual',
+    image: '/images/campaign/smart-editorial.webp',
+    alt: 'Blue shirt against a warm stone wall',
+    caption: 'From daylight to after hours.',
+  },
+  weekend: {
+    label: 'Weekend',
+    image: '/images/campaign/weekend-editorial.webp',
+    alt: 'Striped shirt worn with sunglasses',
+    caption: 'An easier pace.',
+  },
+};
 
-export function OccasionEditorial(){return <section className="occasion-editorial" id="occasions" aria-labelledby="occasion-editorial-title">
-  <div className="occasion-intro"><div className="occasion-intro-copy"><span className="eyebrow eyebrow--gold">THREE WAYS TO SHOW UP</span><h2 className="display-heading" id="occasion-editorial-title">SHIRTS FOR<br/><em>EVERY OCCASION.</em></h2></div><p>Different days call for different kinds of confidence. Find the edit that feels like you.</p></div>
-  <div className="occasion-editorial-grid">
-   {cards.map(card=><Link key={card.slug} href={`/collections/${card.slug}`} className={`occasion-scene occasion-scene--${card.slug}`} aria-label={`Shop ${card.label} shirts`}>
-    <div className="occasion-scene-image"><Image src={card.image} alt={card.alt} fill sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw"/></div>
-    <div className="occasion-scene-scrim"/>
-    <span className="occasion-scene-index">CHAPTER {card.figure} / 03</span>
-    <div className="occasion-scene-copy"><span className="occasion-scene-eyebrow">{card.eyebrow}</span><h3>{card.label}</h3><p>{card.caption}</p><span className="occasion-scene-action">DISCOVER THE EDIT <ArrowUpRight size={17}/></span></div>
-    <span className="occasion-scene-bottom">{card.tag}</span>
-   </Link>)}
-  </div>
- </section>}
+export function OccasionEditorial() {
+  return (
+    <section className="edition-section" id="occasions" aria-labelledby="occasion-title">
+      <div className="edition-section-heading">
+        <h2 id="occasion-title">Shop by occasion</h2>
+        <Link href="/shop" className="edition-text-link">All shirts <ArrowUpRight size={17} aria-hidden="true" /></Link>
+      </div>
+      <div className="edition-occasions">
+        {Object.entries(occasionScenes).map(([slug, scene]) => (
+          <Link key={slug} href={`/collections/${slug}`} className="edition-occasion">
+            <div className="edition-occasion-image">
+              <Image src={scene.image} alt={scene.alt} fill sizes="(max-width: 580px) 92vw, 30vw" />
+            </div>
+            <div className="edition-occasion-caption">
+              <div><h3>{scene.label}</h3><p>{scene.caption}</p></div>
+              <ArrowUpRight size={21} strokeWidth={1.4} aria-hidden="true" />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

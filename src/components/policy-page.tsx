@@ -5,7 +5,7 @@ import {getPublishedPolicy,policyLabels} from '@/lib/commerce/policies';
 import type {PolicyKey} from '@/lib/commerce/policies';
 export async function PolicyPage({policy}:{policy:PolicyKey}){
  const text=await getPublishedPolicy(policy);
- return <><Header/><main className="section-container minimalist-page policy-page">
+ return <><Header/><main id="storefront-main" className="section-container minimalist-page policy-page">
    <span className="eyebrow eyebrow--gold">HARLEN WEST / CUSTOMER INFORMATION</span>
    <h1 className="display-heading">{policyLabels[policy].toUpperCase()}</h1>
    {text.trim()?<div className="hw-policy-content">{text.trim().split(/\n\s*\n/).map((paragraph,i)=><p key={i}>{paragraph}</p>)}</div>:

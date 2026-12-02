@@ -32,11 +32,11 @@ test('Product photos replace concept imagery when uploaded, and stock has fail-c
  assert.match(cart,/selected\.availability\?\.\[size\]===false/);
 });
 test('Home typography has a final cohesive scale for desktop and mobile',()=>{
- const css=read('src/app/editorial-polish.css');
- assert.match(css,/\.new-homepage \.campaign-heading/);
- assert.match(css,/\.new-homepage \.cinema-interlude p/);
+ const css=read('src/app/motion-edition.css');
+ assert.match(css,/\.edition-hero h1/);
+ assert.match(css,/\.edition-section-heading h2/);
  assert.match(css,/@media \(max-width: 760px\)/);
- assert.match(read('src/app/layout.tsx'),/editorial-polish\.css/);
+ assert.match(read('src/app/layout.tsx'),/motion-edition\.css/);
 });
 test('Policy and staff migration are additive',()=>{
  const policy=read('supabase/migrations/20261117000200_harlen_west_policy_content.sql');

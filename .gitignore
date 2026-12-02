@@ -28,3 +28,7 @@ coverage
 *.pem
 *.p12
 *.key
+
+# Local browser verification
+/playwright-report/
+/test-results/

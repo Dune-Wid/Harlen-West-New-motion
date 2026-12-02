@@ -39,8 +39,6 @@ jobs:
         run: npm run typecheck
       - name: Production build
         run: npm run build
-      - name: Install browser test runner (no lockfile changes)
-        run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - name: Install Chromium dependencies
         run: npx playwright install --with-deps chromium
       - name: Start production server and run browser checks
@@ -61,7 +59,9 @@ jobs:
             sleep 2
           done
           curl --fail --silent --output /dev/null http://127.0.0.1:3000/
-          npx playwright test tests/e2e/storefront.spec.cjs --workers=1 --reporter=line
+          npm run test:e2e -- --reporter=line
+      - name: Run local Supabase catalogue contract smoke
+        run: npm run test:fixtures -- --reporter=line
       - name: ESLint validation
         run: npm run lint
       - name: Upload browser test reports on failure
