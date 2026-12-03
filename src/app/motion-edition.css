@@ -5,35 +5,18 @@
 }
 :where(#storefront-main) :is(h1, h2, h3) { text-transform: uppercase; }
 .edition-hero {
-  padding: clamp(14px, 2vw, 34px) var(--edition-gutter) 0;
-  background: var(--navy-dark);
+  background: var(--ivory-soft);
   color: var(--ivory-soft);
 }
 .edition-hero-stage {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: clamp(500px, 70svh, 800px);
+  position: relative; isolation: isolate; display: grid; align-items: end;
+  min-height: clamp(500px, 76svh, 930px);
   view-timeline-name: --campaign-stage;
 }
-.edition-hero-media {
-  position: absolute;
-  inset: 0 0 0 25%;
-  isolation: isolate;
-  overflow: hidden;
-  background: var(--navy);
-}
-.edition-hero-media::before, .edition-hero-media::after { position: absolute; z-index: 2; inset: 0; content: ''; pointer-events: none; }
+.edition-hero-media { position: absolute; inset: 0; isolation: isolate; overflow: hidden; background: var(--charcoal); }
 .edition-hero-media::before {
-  background: linear-gradient(90deg, var(--navy-dark), rgb(7 23 38 / .82) 13%, var(--campaign-shade, rgb(7 23 38 / .65) 47%, transparent 75%)),
-    linear-gradient(0deg, rgb(7 23 38 / .5), transparent 26%);
-}
-.edition-hero-stage[data-chapter="2"] { --campaign-shade: rgb(7 23 38 / .26) 34%, transparent 57%; }
-.edition-hero-media::after {
-  inset: 12px 12px 12px 16%;
-  border: 1px solid rgb(182 139 88 / .6);
-  border-left: 0;
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgb(20 16 12 / .70), rgb(20 16 12 / .33) 38%, transparent 64%);
 }
 .edition-hero-image { position: absolute; inset: 0; }
 .edition-hero-image img { object-fit: cover; object-position: center 38%; }
@@ -60,11 +43,13 @@
   line-height: 1.5;
   text-transform: uppercase;
 }
-.edition-hero .colombo-kicker, .edition-cover .colombo-kicker, .edition-craft .colombo-kicker, .edition-craft h2 em { color: var(--gold); }
+.edition-hero .colombo-kicker { color: var(--ivory); }
+.edition-hero .colombo-kicker::before { content: ""; display: inline-block; width: 38px; height: 2px; margin: 0 12px 3px 0; background: var(--gold); }
+ .edition-craft .colombo-kicker, .edition-craft h2 em { color: var(--gold); }
 .edition-hero-content {
   position: relative; z-index: 3; justify-self: start;
-  width: min(81%, 1060px);
-  padding: 55px 0 57px clamp(0px, 2.2vw, 44px);
+  width: min(80%, 1150px);
+  padding: 65px var(--edition-gutter) clamp(32px, 5vw, 88px);
   pointer-events: none;
 }
 .edition-hero-copy { animation: edition-copy 560ms var(--edition-ease) both; }
@@ -73,7 +58,7 @@
   font: 450 clamp(3.65rem, 7.6vw, 9.7rem)/.85 var(--font-editorial);
   letter-spacing: -.054em;
 }
-.edition-hero h1 em { display: block; font-weight: 450; color: var(--gold); }
+.edition-hero h1 em { display: block; font-weight: 450; color: var(--ivory); }
 .hero-description { max-width: 36ch; margin: 21px 0 19px; color: var(--ivory); font-size: clamp(.92rem, 1.15vw, 1.06rem); line-height: 1.55; }
 .edition-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 20px; pointer-events: auto; width: fit-content; }
 .edition-hero-link, .edition-hero-lookbook, .edition-cover-browse {
@@ -96,18 +81,18 @@
 .edition-hero-lookbook:hover, .edition-cover-browse:hover { text-decoration: underline; text-underline-offset: 4px; }
 .edition-chapters {
   display: grid; align-items: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  margin-top: 16px; border-top: 1px solid rgb(182 139 88 / .48);
+  margin: 0 var(--edition-gutter); border-top: 1px solid rgb(182 139 88 / .48);
 }
 .edition-chapters button {
   display: flex; align-items: center; position: relative; justify-content: flex-start; gap: clamp(7px, 1.18vw, 21px);
   min-height: 62px; padding: 8px clamp(7px, 2.1vw, 35px);
   border: 0; border-right: 1px solid rgb(182 139 88 / .33);
-  background: none; color: var(--ivory); text-align: left;
+  background: none; color: var(--navy); text-align: left;
   font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
 }
-.edition-chapters button[aria-pressed=true], .edition-chapters button:hover { background: var(--navy); }
+.edition-chapters button[aria-pressed=true], .edition-chapters button:hover { background: var(--ivory); }
 .edition-chapters button:focus-visible { outline-offset: -3px; }
-.chapter-number { color: var(--gold); font: 500 1.4rem/1 var(--font-editorial); }
+.chapter-number { color: var(--charcoal); font: 500 1.4rem/1 var(--font-editorial); }
 .chapter-progress { position: absolute; inset: 0 0 auto; height: 2px; background: var(--gold); transform-origin: left; }
 .chapter-progress[data-rotating=true] { animation: campaign-progress var(--chapter-duration) linear both; }
 @keyframes campaign-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -139,31 +124,31 @@
 .edition-text-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: .74rem; font-weight: 650; letter-spacing: .06em; }
 .edition-text-link svg { flex: none; transition: transform 200ms var(--edition-ease); }
 .edition-text-link:hover svg { transform: translate(2px, -2px); }
-.edition-lookbook {
-  border-top: 1px solid rgb(182 139 88 / .45); background: var(--navy-dark); color: var(--ivory);
-  scroll-margin-top: 75px;
-}
-.lookbook-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 11px 24px; margin-bottom: clamp(19px, 3vw, 42px); }
-.lookbook-intro em, .lookbook-intro .colombo-kicker, .lookbook-caption .colombo-kicker { color: var(--gold); }
-.lookbook-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.7vw, 30px); }
-.lookbook-card {
-  position: relative; display: flex; flex-direction: column; min-width: 0;
-  border: 1px solid rgb(182 139 88 / .46); background: var(--navy);
-}
-.lookbook-photo { position: relative; width: 100%; aspect-ratio: 1.04; overflow: hidden; }
-.lookbook-photo img { object-fit: cover; object-position: center 26%; transition: transform 670ms var(--edition-ease); }
-.lookbook-caption { padding: clamp(12px, 2.1vw, 30px); }
-.lookbook-caption h3 { margin: 6px 0 3px; font: 550 clamp(1.3rem, 3.25vw, 4.6rem)/.98 var(--font-editorial); letter-spacing: -.037em; }
+.edition-lookbook { background: var(--ivory); color: var(--navy); scroll-margin-top: 75px; border-top: 1px solid var(--line); }
+.lookbook-intro { margin-bottom: clamp(18px, 2vw, 34px); }
+.lookbook-intro .colombo-kicker { margin-bottom: 10px; }
+.lookbook-intro em { color: var(--oxblood); }
+.lookbook-grid { display: grid; grid-template-columns: 1fr 1.32fr 1fr; gap: clamp(10px, 2.8vw, 48px); }
+.lookbook-card { position: relative; min-width: 0; }
+.lookbook-stop { display: flex; align-items: baseline; gap: 10px; margin: 0 0 9px; padding-top: 8px; border-top: 1px solid var(--gold); }
+.lookbook-stop time { font: italic 550 1.34rem/1 var(--font-editorial); }
+.lookbook-stop span { font-size: .67rem; letter-spacing: .06em; text-transform: uppercase; }
+.lookbook-photo { position: relative; height: clamp(220px, 25vw, 450px); overflow: hidden; }
+.lookbook-photo img { object-fit: cover; object-position: center 25%; transition: transform 670ms var(--edition-ease); }
+.lookbook-caption { padding: 15px 0 0; }
+.lookbook-sample { position: relative; display: block; width: clamp(48px, 6vw, 90px); aspect-ratio: 1.18; margin: -49px 13px 0 auto; transform: rotate(5deg); border: 3px solid var(--ivory-soft); box-shadow: 0 3px 8px rgb(46 46 48 / .2); pointer-events: none; }
+.lookbook-sample img { object-fit: cover; }
+.lookbook-caption h3 { margin: 0; font: 550 clamp(1.3rem, 3.2vw, 4.6rem)/.98 var(--font-editorial); letter-spacing: -.037em; }
 .lookbook-link { display: flex; align-items: center; justify-content: space-between; gap: 7px; min-height: 44px; }
 .lookbook-link::after { position: absolute; inset: 0; content: ''; }
-.lookbook-link svg { flex: none; color: var(--gold); transition: transform 260ms var(--edition-ease); }
+.lookbook-link svg { flex: none; color: var(--oxblood); transition: transform 260ms var(--edition-ease); }
 .lookbook-card:focus-within { outline: 2px solid var(--gold); outline-offset: 4px; }
 .lookbook-link:focus-visible { outline: 0; }
-.lookbook-description { margin: 6px 0 0; color: var(--ivory); font-size: .81rem; line-height: 1.5; }
-.lookbook-concept { margin: 11px 0 0; color: var(--ivory); font-size: .68rem; text-align: right; }
-.lookbook-card:is(:hover, :focus-within) { border-color: var(--gold); }
+.lookbook-description { margin: 6px 0 0; color: var(--charcoal); font-size: .81rem; line-height: 1.5; }
+.lookbook-concept { margin: 18px 0 0; color: var(--charcoal); font-size: .68rem; text-align: right; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .lookbook-card:is(:hover, :focus-within) img { transform: scale(1.06); }
+  .lookbook-card:is(:hover, :focus-within) .lookbook-photo img { transform: scale(1.06); }
   .lookbook-card:is(:hover, :focus-within) svg { transform: translate(2px, -2px); }
 }
 .edition-craft {
@@ -217,26 +202,25 @@
   .monogram-frame img { transform: translateZ(24px); }
 }
 @media (max-width: 760px) {
-  .edition-hero { padding-inline: 0; padding-top: 0; }
-  .edition-hero-stage { min-height: 0; }
-  .edition-hero-media { position: relative; inset: auto; min-height: clamp(300px, 45svh, 510px); }
-  .edition-hero-media::before { background: linear-gradient(0deg, var(--navy-dark), rgb(7 23 38 / .46) 26%, transparent 56%); }
-  .edition-hero-media::after { inset: 10px 10px 28%; border-left: 1px solid rgb(182 139 88 / .6); border-bottom: 0; }
-  .edition-hero-image img { object-position: center 23%; }
-  .hero-image-note { bottom: auto; top: 18px; left: 18px; right: auto; }
-  .edition-hero-content { width: 100%; margin-top: -63px; padding: 0 var(--edition-gutter) 12px; }
+  .edition-hero-stage { min-height: clamp(480px, 75svh, 740px); }
+  .edition-hero-media::before { background: linear-gradient(0deg, rgb(20 16 12 / .93), rgb(20 16 12 / .70) 24%, transparent 65%); }
+  .edition-hero-image img { object-position: center 20%; }
+  .hero-image-note { bottom: auto; top: 13px; right: 13px; }
+  .edition-hero-content { width: 100%; padding: 0 var(--edition-gutter) 24px; }
   .edition-hero h1 { font-size: clamp(2.95rem, 10.7vw, 5.25rem); margin-top: 8px; line-height: .86; }
   .hero-description { margin: 11px 0; font-size: .86rem; }
   .edition-hero-actions { gap: 0 13px; }
   .edition-hero-link, .edition-hero-lookbook { gap: 8px; font-size: .64rem; }
-  .edition-chapters { margin-top: 8px; }
+  .edition-chapters { margin: 0; }
   .edition-chapters button { min-height: 57px; font-size: .62rem; letter-spacing: .025em; padding-block: 7px; }
   .chapter-number { font-size: .9rem; }
   .edition-chapters .edition-play { min-width: 44px; }
   .occasion-index { justify-content: space-around; gap: 8px; padding: 5px var(--edition-gutter); }
   .occasion-index > span { display: none; }
   .occasion-index a { gap: 4px; }
-  .lookbook-photo { aspect-ratio: .76; }
+  .lookbook-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lookbook-photo { height: clamp(146px, 40vw, 260px); }
+  .lookbook-stop span { display: none; }
   .lookbook-intro { margin-bottom: 17px; }
   .edition-craft, .edition-story { grid-template-columns: minmax(0, 1fr); }
   .edition-craft h2 { margin-top: 10px; }
@@ -245,7 +229,8 @@
 }
 @media (max-width: 580px) {
   .edition-section-heading { flex-wrap: wrap; align-items: flex-start; gap: 0 14px; }
-  .lookbook-caption { padding: 5px 7px 7px; }
+  .lookbook-caption { padding: 4px 0; }
+  .lookbook-sample { width: 38px; margin: -23px 5px 4px auto; border-width: 2px; }
   .lookbook-caption :is(.colombo-kicker, .lookbook-description) { display: none; }
   .lookbook-caption h3 { margin: 0; font-size: clamp(1rem, 3.8vw, 1.3rem); letter-spacing: -.015em; }
   .lookbook-link { gap: 3px; }
@@ -314,7 +299,7 @@ dialog.edition-lightbox-layer::backdrop { background: rgb(7 23 38 / .94); }
   .edition-drawer-layer .site-menu { width: min(100%, 540px); }
 }
 
-/* A compact collection cover shares the campaign's navy ground and gold rules. */
+/* A compact collection cover shares the campaign’s ivory paper and gold rules. */
 .edition-cover {
   display: grid;
   grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
@@ -322,8 +307,8 @@ dialog.edition-lightbox-layer::backdrop { background: rgb(7 23 38 / .94); }
   gap: clamp(14px, 2.2vw, 38px);
   min-height: clamp(295px, 29vw, 490px);
   padding: clamp(16px, 2vw, 34px) clamp(18px, 4.2vw, 94px) clamp(20px, 3vw, 48px);
-  background: var(--navy-dark);
-  color: var(--ivory-soft);
+  background: var(--ivory);
+  color: var(--navy);
 }
 .edition-cover-copy {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
@@ -331,10 +316,10 @@ dialog.edition-lightbox-layer::backdrop { background: rgb(7 23 38 / .94); }
   border-block: 1px solid rgb(182 139 88 / .58);
 }
 .edition-cover h1 { margin: 9px 0 12px; font: 500 clamp(3rem, 6.1vw, 7.8rem)/.85 var(--font-editorial); letter-spacing: -.049em; }
-.edition-cover h1 em { display: block; font-weight: 450; color: var(--gold); }
-.edition-cover-description { max-width: 33ch; margin: 0 0 8px; line-height: 1.5; color: var(--ivory); }
-.edition-cover-browse { border-bottom: 1px solid var(--gold); }
-.edition-cover-back { color: var(--gold); }
+.edition-cover h1 em { display: block; font-weight: 450; color: var(--oxblood); }
+.edition-cover-description { max-width: 33ch; margin: 0 0 8px; line-height: 1.5; color: var(--charcoal); }
+.edition-cover-browse { color: var(--navy); border-bottom: 1px solid var(--gold); }
+.edition-cover-back { color: var(--oxblood); }
 .edition-cover-photo { position: relative; min-height: 100%; overflow: hidden; background: var(--navy); }
 .edition-cover-photo::after { position: absolute; inset: 9px; border: 1px solid rgb(182 139 88 / .68); content: ''; pointer-events: none; }
 .edition-cover-photo img { object-fit: cover; object-position: 50% 37%; transition: transform 600ms var(--ease); }

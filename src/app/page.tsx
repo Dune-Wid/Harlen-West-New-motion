@@ -33,7 +33,7 @@ async function FeaturedShirts() {
 export default function Home() {
   return (
     <div className="edition-home">
-      <Header tone="navy" />
+      <Header />
       <main id="storefront-main">
         <CampaignHero />
         <nav className="occasion-index" aria-label="Shop by occasion">

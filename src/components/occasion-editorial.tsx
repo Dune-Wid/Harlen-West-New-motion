@@ -7,17 +7,18 @@ export function OccasionEditorial() {
   return (
     <section className="edition-section edition-lookbook" id="occasions" aria-labelledby="occasion-title">
       <div className="lookbook-intro">
-        <h2 id="occasion-title">A day in <em>Colombo.</em></h2>
         <span className="colombo-kicker">The lookbook</span>
+        <h2 id="occasion-title">A day in <em>Colombo.</em></h2>
       </div>
       <div className="lookbook-grid">
         {Object.entries(occasionScenes).map(([slug, scene]) => (
           <article className="lookbook-card" key={slug}>
+            <p className="lookbook-stop"><time>{scene.time}</time><span>{scene.location}</span></p>
             <div className="lookbook-photo">
-              <Image src={scene.portrait} alt={scene.alt} fill sizes="(max-width: 580px) 28vw, 30vw" />
+              <Image src={scene.portrait} alt={scene.alt} fill sizes="(max-width: 580px) 33vw, 38vw" />
             </div>
             <div className="lookbook-caption">
-              <p className="colombo-kicker">{scene.location}</p>
+              <span className="lookbook-sample" aria-hidden="true"><Image src={scene.detail} alt="" fill sizes="100px" /></span>
               <h3>
                 <Link href={`/collections/${slug}`} className="lookbook-link">
                   <span><span className="sr-only">Shop </span>{scene.label}</span>

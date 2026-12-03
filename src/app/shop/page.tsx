@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 export default async function Shop() {
   const products = await getStorefrontProducts();
   return (
-    <><Header tone="navy" /><main id="storefront-main">
+    <><Header /><main id="storefront-main">
       <CollectionCover title="The shirt" accent="collection." />
       <section className="shop-page-content edition-shop-content" id="collection-products" aria-label="Shirt catalogue"><ShopGrid items={products} /></section>
     </main><Footer /></>

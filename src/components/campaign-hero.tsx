@@ -48,7 +48,7 @@ function CampaignImage({ chapter, first, active }: {
   active: boolean;
 }) {
   const { props } = getImageProps({
-    src: chapter.desktop, alt: chapter.alt, fill: true, sizes: '(max-width: 760px) 100vw, 77vw',
+    src: chapter.desktop, alt: chapter.alt, fill: true, sizes: '100vw',
     loading: 'eager', fetchPriority: first ? 'high' : 'auto',
   });
   const mobileSrcSet = chapter.mobile
@@ -125,7 +125,7 @@ export function CampaignHero() {
         </div>
         <div className="edition-hero-content">
           <div className="edition-hero-copy" key={active}>
-            <p className="colombo-kicker">The HARLEN WEST campaign</p>
+            <p className="colombo-kicker">The Colombo campaign</p>
             <h1>{chapter.title[0]} <em>{chapter.title[1]}</em></h1>
             <p className="hero-description">{chapter.description}</p>
           </div>
