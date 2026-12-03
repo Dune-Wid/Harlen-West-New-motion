@@ -1,11 +1,11 @@
-# The Colombo Edit
+# HARLEN WEST campaign and storefront
 
-The campaign opens across the viewport with large ivory type. A filmstrip in the corner lets shoppers change the chapter or pause playback. The mobile cover pairs a dedicated image crop with larger, separate touch targets. The collection button and lookbook link stay available throughout the campaign.
+The campaign starts with the original seated portrait and a new mobile crop that keeps the model's face in view. Two pre-sized WebP files serve the first phone image directly. A gold-framed photograph meets uppercase type on a navy stage. The gold action leads straight to the shirt catalogue. A chapter rail below the image shows all three chapter names and indicates which chapter is playing.
 
-The occasion links and featured shirts sit directly below the cover. Product cards keep the studio photographs and colour selectors. Approved product media from Supabase takes priority per colourway. Campaign images and demo shirt photographs use labelled, AI-generated concepts.
+The shop and occasion covers use the same navy ground, gold rules and typography. Their shorter side-by-side layouts bring the catalogue filters and product photographs closer to the top. A collar detail introduces the main shop and each occasion uses its own photograph.
 
-The lookbook shows one complete outfit at a time. Three labelled buttons switch between Office, Smart Casual and Weekend. The selected scene offers a direct link to its collection. The page continues to scroll normally while the shopper explores the looks.
+The featured shirts keep their studio product images and colour selectors. Approved product media from Supabase take priority per colourway. Campaign imagery and bundled product images are labelled as concepts.
 
-The fabric study sits on a deep navy background and loads its interactive view on request. The HARLEN WEST Point of View restores the original introduction and its supplied monogram study. The monogram appears on a framed plaque that changes angle and lighting as the pointer moves. The small signature ribbon and primary wordmark retain their original roles. The interface uses the approved navy, ivory, gold, oxblood and charcoal palette. Photographs retain their natural colour.
+All three lookbook portraits appear together on desktop and phones. Each card opens its own occasion collection and remains legible without interaction. The Point of View retains the original introduction, signature ribbon and pointer-responsive monogram. The Three.js cloth study remains available on request.
 
-The footer makes contact, delivery, returns, fit, shirt care, privacy and cookie information available across the storefront. Shirt care is also linked from product pages.
+The footer links to the fit and shirt care guides, contact information, delivery, returns, privacy and browser storage settings. Product pages also link to care, delivery and returns.

@@ -13,6 +13,9 @@ test('home page renders campaign and storefront', async ({ page }) => {
 test('shop, product size selector and shopping bag', async ({ page }) => {
   const response = await page.goto(baseURL + '/shop');
   expect(response?.status()).toBe(200);
+  await expect(page.getByRole('heading', { name: /The shirt collection/i })).toHaveCSS('text-transform', 'uppercase');
+  await page.getByRole('link', { name: 'Browse shirts' }).click();
+  await expect(page).toHaveURL(/#collection-products$/);
   await expect(page.locator('body')).toContainText('Signature Poplin');
   await page.goto(baseURL + '/shop/signature-poplin');
   await expect(page.getByRole('heading', { name: 'Signature Poplin' })).toBeVisible();

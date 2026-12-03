@@ -6,14 +6,15 @@ const { AxeBuilder } = require('@axe-core/playwright');
 test('campaign supports manual selection, continuing autoplay, and pause', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'The Colombo edit.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Essential only' }).click();
+  await expect(page.getByRole('heading', { name: /Tailored for confidence\./i })).toBeVisible();
   await page.getByRole('button', { name: /02 Everyday confidence/ }).click();
-  await expect(page.getByRole('heading', { name: 'Gallery hours.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Gallery hours\./i })).toBeVisible();
   await page.clock.fastForward(8600);
   await expect(page.getByRole('button', { name: /03 Considered details/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Pause campaign rotation' }).click();
   await page.clock.fastForward(10000);
-  await expect(page.getByRole('heading', { name: 'The finer details.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /The finer details\./i })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Play campaign rotation' })).toBeVisible();
 });
 
@@ -24,8 +25,8 @@ test('reduced motion disables autoplay and uses the mobile crop and static craft
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Play campaign rotation' })).toBeVisible();
   await page.clock.fastForward(9000);
-  await expect(page.getByRole('heading', { name: 'The Colombo edit.' })).toBeVisible();
-  await expect.poll(() => page.locator('.edition-hero-image img').evaluate(img => img.currentSrc)).toContain('atelier-mobile.webp');
+  await expect(page.getByRole('heading', { name: /Tailored for confidence\./i })).toBeVisible();
+  await expect.poll(() => page.locator('.edition-hero-image img').evaluate(img => img.currentSrc)).toMatch(/confidence-portrait(?:-small)?\.webp/);
   await expect(page.getByText('Still view', { exact: true })).toBeVisible();
   await expect(page.locator('.fabric-stage canvas')).toHaveCount(0);
 });
@@ -228,17 +229,27 @@ test('key storefront views pass automated WCAG A and AA checks', async ({ page }
   }
 });
 
-test('lookbook changes looks on request and links to the selected collection', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test('lookbook shows all three photographs in one row with direct links on phone and desktop', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.getByRole('button', { name: 'Essential only' }).click();
-  const lookbook = page.getByRole('region', { name: 'A day in Colombo.' });
-  await expect(lookbook.getByRole('button', { name: 'Office', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await lookbook.getByRole('button', { name: 'Weekend', exact: true }).click();
-  await expect(lookbook.getByRole('heading', { name: 'Weekend', exact: true })).toBeVisible();
-  await expect(lookbook.getByRole('img')).toHaveCSS('animation-name', 'none');
-  await lookbook.getByRole('link', { name: 'Shop Weekend' }).click();
+  const lookbook = page.getByRole('region', { name: /A day in Colombo\./i });
+  const images = lookbook.getByRole('img');
+  await expect(images).toHaveCount(3);
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await lookbook.scrollIntoViewIfNeeded();
+    const bounds = [];
+    for (const image of await images.all()) {
+      await expect(image).toBeVisible();
+      bounds.push(await image.boundingBox());
+    }
+    expect(bounds.every(box => box.y === bounds[0].y && box.x + box.width <= width)).toBe(true);
+    for (const [label, slug] of [['Office', 'office'], ['Smart Casual', 'smart-casual'], ['Weekend', 'weekend']]) {
+      await expect(lookbook.getByRole('link', { name: new RegExp(`^Shop ${label}$`, 'i') })).toHaveAttribute('href', `/collections/${slug}`);
+    }
+  }
+  await lookbook.getByRole('link', { name: /Shop Weekend/i }).click();
   await expect(page).toHaveURL(/\/collections\/weekend$/);
 });
 

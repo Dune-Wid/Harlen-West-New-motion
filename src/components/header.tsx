@@ -15,12 +15,12 @@ const occasions = [
   { label: 'Weekend', href: '/collections/weekend', caption: 'Relaxed, considered style' },
 ];
 
-export function Header({ onHero = false }: { onHero?: boolean }) {
+export function Header({ tone = 'ivory' }: { tone?: 'navy' | 'ivory' }) {
   const pathname = usePathname();
-  return <HeaderContent key={pathname} onHero={onHero} />;
+  return <HeaderContent key={pathname} tone={tone} />;
 }
 
-function HeaderContent({ onHero = false }: { onHero?: boolean }) {
+function HeaderContent({ tone }: { tone: 'navy' | 'ivory' }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [occasionOpen, setOccasionOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -70,14 +70,12 @@ function HeaderContent({ onHero = false }: { onHero?: boolean }) {
     }).slice(0, 5)
     : [];
 
-  const heroContrast = onHero && !scrolled;
-
   return <>
     <a className="storefront-skip" href="#storefront-main">Skip to content</a>
-    <header className={`site-header ${heroContrast ? 'site-header--overlay' : ''} ${scrolled ? 'site-header--solid' : ''}`}>
+    <header className={`site-header ${tone === 'navy' ? 'site-header--navy' : ''} ${scrolled ? 'site-header--solid' : ''}`}>
       <Link href="/" className="brand-link" aria-label="HARLEN WEST home" onClick={() => setMobileMenuOpen(false)}>
         <Image
-          src={heroContrast ? '/brand/wordmark-ivory-header.webp' : '/brand/wordmark-navy-header.webp'}
+          src={tone === 'navy' ? '/brand/wordmark-ivory-header.webp' : '/brand/wordmark-navy-header.webp'}
           alt="HARLEN WEST" width={260} height={28} unoptimized loading="eager" className="header-wordmark"
         />
       </Link>

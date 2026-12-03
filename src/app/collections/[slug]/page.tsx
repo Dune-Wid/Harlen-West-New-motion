@@ -22,7 +22,7 @@ export default async function Collection({ params }: Props) {
 
   const products = (await getStorefrontProducts()).filter(product => product.occasions.includes(occasion.slug));
   return (
-    <><Header /><main id="storefront-main">
+    <><Header tone="navy" /><main id="storefront-main">
       <CollectionCover title={occasion.label} scene={occasion.slug} description={occasion.description} />
       <section className="shop-page-content edition-shop-content" id="collection-products" aria-label={`${occasion.label} shirts`}><ShopGrid initialOccasion={occasion.slug} items={products} /></section>
     </main><Footer /></>
