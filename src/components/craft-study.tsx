@@ -25,11 +25,11 @@ export function CraftStudy() {
   return (
     <figure className="fabric-study">
       <div className="fabric-stage">
-        <Image src="/images/campaign/craft-close.webp" alt="Concept close-up of a shirt button and woven fabric" fill sizes="(max-width: 760px) 85vw, 32vw" />
+        <Image src="/images/colombo/button-study.webp" alt="Concept close-up of a shirt button and woven fabric" fill sizes="(max-width: 760px) 100vw, 58vw" />
         {interactive && <Canvas angle={angle} onReady={setReady} onError={setFailed} revealed={ready} />}
       </div>
       <figcaption>
-        <span>Fabric study <small>Illustrative</small></span>
+        <span>Cloth in light <small>Illustrative study</small></span>
         {reducedMotion || failed ? <small role="status">Still view</small> : interactive && ready ? (
           <div className="fabric-controls" role="group" aria-label="Rotate fabric study">
             <button type="button" aria-label="Rotate fabric left" onClick={() => setAngle(value => value - Math.PI / 8)}><ChevronLeft size={18} /></button>

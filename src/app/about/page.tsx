@@ -10,7 +10,7 @@ export default function About() {
   return (
     <><Header /><main className="edition-about" id="storefront-main">
       <div className="edition-about-photo">
-        <Image src="/images/campaign/portrait-white.webp" alt="White shirt in the HARLEN WEST concept campaign" fill sizes="(max-width: 690px) 100vw, 52vw" preload />
+        <Image src="/images/colombo/veranda.webp" alt="A sand shirt worn on a shaded veranda in the concept campaign" fill sizes="(max-width: 690px) 100vw, 52vw" preload />
         <small>Concept campaign imagery</small>
       </div>
       <div className="about-copy">

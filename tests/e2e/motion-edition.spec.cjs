@@ -6,9 +6,9 @@ const { AxeBuilder } = require('@axe-core/playwright');
 test('campaign supports manual selection, continuing autoplay, and pause', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'A wardrobe in motion.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Colombo edit.' })).toBeVisible();
   await page.getByRole('button', { name: /02 Everyday confidence/ }).click();
-  await expect(page.getByRole('heading', { name: 'Quiet confidence.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Gallery hours.' })).toBeVisible();
   await page.clock.fastForward(8600);
   await expect(page.getByRole('button', { name: /03 Considered details/ })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Pause campaign rotation' }).click();
@@ -24,8 +24,8 @@ test('reduced motion disables autoplay and uses the mobile crop and static craft
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Play campaign rotation' })).toBeVisible();
   await page.clock.fastForward(9000);
-  await expect(page.getByRole('heading', { name: 'A wardrobe in motion.' })).toBeVisible();
-  await expect.poll(() => page.locator('.edition-hero-image img').evaluate(img => img.currentSrc)).toContain('hero-main-mobile.webp');
+  await expect(page.getByRole('heading', { name: 'The Colombo edit.' })).toBeVisible();
+  await expect.poll(() => page.locator('.edition-hero-image img').evaluate(img => img.currentSrc)).toContain('atelier-mobile.webp');
   await expect(page.getByText('Still view', { exact: true })).toBeVisible();
   await expect(page.locator('.fabric-stage canvas')).toHaveCount(0);
 });
@@ -148,6 +148,7 @@ test('product colour changes photo, selected size and lightbox', async ({ page }
   await page.getByRole('button', { name: 'Select Sky Blue' }).click();
   await expect(size).toHaveAttribute('aria-pressed', 'false');
   await expect(main).toHaveAccessibleName(/Sky Blue/i);
+  await expect.poll(() => main.locator('img').evaluate(img => decodeURIComponent(img.currentSrc))).toContain('/colombo/shirt-blue.webp');
   const add = page.getByRole('button', { name: 'Add to bag' });
   await add.click();
   await expect(page.locator('.purchase-panel').getByRole('alert')).toHaveText(/Choose an available size/);
@@ -158,6 +159,7 @@ test('product colour changes photo, selected size and lightbox', async ({ page }
   await page.keyboard.press('Escape');
   await expect(zoom).toBeHidden();
   await expect(page.getByRole('button', { name: /View photo 2/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.locator('.pdp-main-photo img').evaluate(img => decodeURIComponent(img.currentSrc))).toContain('/colombo/detail-blue.webp');
 });
 
 test('wishlist, comparison and bag persist and support removal', async ({ page }) => {
@@ -223,4 +225,25 @@ test('key storefront views pass automated WCAG A and AA checks', async ({ page }
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(result.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target) })), path).toEqual([]);
   }
+});
+
+test('lookbook stays in place as the next photograph scrolls over it, with a static reduced-motion layout', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const plates = page.locator('.lookbook-plate');
+  await expect(plates).toHaveCount(3);
+  const scrollIntoStack = distance => plates.first().evaluate((node, extra) => {
+    window.scrollTo({ top: node.parentElement.getBoundingClientRect().top + window.scrollY + extra, behavior: 'instant' });
+  }, distance);
+  await scrollIntoStack(70);
+  const bounds = async index => (await plates.nth(index).boundingBox()).y;
+  const pinned = await bounds(0);
+  const following = await bounds(1);
+  await scrollIntoStack(230);
+  expect(await bounds(0)).toBeCloseTo(pinned, 0);
+  expect(await bounds(1)).toBeLessThan(following - 100);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(plates.first()).toHaveCSS('position', 'static');
+  await plates.last().getByRole('link').click();
+  await expect(page).toHaveURL(/\/collections\/weekend$/);
 });

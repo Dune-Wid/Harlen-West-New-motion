@@ -16,13 +16,13 @@ const checks = [
   ['Database auth migration', 'supabase/migrations/20261102000200_harlen_west_admin_rls.sql'],
   ['Database product migration', 'supabase/migrations/20261102000300_harlen_west_catalog_admin.sql'],
   ['Database inventory migration', 'supabase/migrations/20261104000100_harlen_west_inventory.sql'],
-  ['Hero 01 desktop', 'public/images/campaign/hero-main.webp'],
-  ['Hero 01 mobile', 'public/images/campaign/hero-main-mobile.webp'],
-  ['Hero 02 desktop', 'public/images/campaign/hero-city.webp'],
-  ['Hero 02 mobile', 'public/images/campaign/hero-city-mobile.webp'],
-  ['Hero 03 desktop', 'public/images/campaign/hero-third-v8-desktop.webp'],
-  ['Hero 03 mobile', 'public/images/campaign/hero-third-v8-mobile.webp'],
-  ['Craft editorial', 'public/images/campaign/craft-detail-v8.webp'],
+  ['Hero 01 desktop', 'public/images/colombo/atelier.webp'],
+  ['Hero 01 mobile', 'public/images/colombo/atelier-mobile.webp'],
+  ['Hero 02 desktop', 'public/images/colombo/gallery.webp'],
+  ['Hero 02 mobile', 'public/images/colombo/gallery-mobile.webp'],
+  ['Hero 03 desktop', 'public/images/colombo/button-study.webp'],
+  ['Hero 03 mobile', 'public/images/colombo/button-study-mobile.webp'],
+  ['Craft editorial', 'public/images/colombo/button-study.webp'],
 ];
 let failed = 0;
 for (const [label, rel] of checks) {
@@ -32,11 +32,11 @@ for (const [label, rel] of checks) {
 }
 const hero = await readFile(path.join(root,'src/components/campaign-hero.tsx'),'utf8');
 const inventory = await readFile(path.join(root,'src/app/admin/(secured)/inventory/page.tsx'),'utf8');
-const home = await readFile(path.join(root,'src/app/page.tsx'),'utf8');
+const study = await readFile(path.join(root,'src/components/craft-study.tsx'),'utf8');
 for (const [label, valid] of [
  ['Autoplay continues after manual chapter change', !hero.includes('setPlaying(false)') && hero.includes('CHAPTER_INTERVAL_MS')],
  ['Manage opens visible stock editor', inventory.includes('id="stock-adjust"') && inventory.indexOf('id="stock-adjust"') < inventory.indexOf('id="inventory-list-title"')],
- ['v8 craft image referenced', home.includes('craft-detail-v8.webp')],
+ ['Craft photograph referenced by the fabric study', study.includes('button-study.webp')],
 ]) { console[valid?'log':'error'](`${valid?'PASS':'FAIL'} ${label}`); if (!valid) failed++; }
 if (failed) { console.error(`${failed} release checks failed.`); process.exitCode=1; }
 else console.log('All 22 release checks passed.');

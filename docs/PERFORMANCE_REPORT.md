@@ -1,19 +1,19 @@
-# Performance report
+# The Colombo edit performance report
 
-Lighthouse 13.6 measured the production-build homepage in headless Chromium 156 on Codex Cloud. The server used the local demo catalogue. These are lab measurements for one route.
+Lighthouse 13.6 measured the production-build homepage in headless Chromium on Codex Cloud on December 3, 2026. The server used the bundled demo catalogue. These are lab results for one route.
 
 | Metric | Mobile preset | Desktop preset |
 | --- | ---: | ---: |
-| Performance | 99 | 100 |
+| Performance | 96 | 100 |
 | Accessibility | 100 | 100 |
 | Best practices | 100 | 100 |
-| Largest contentful paint | 0.9 s | 0.3 s |
-| Cumulative layout shift | 0.001 | 0.001 |
-| Total blocking time | 140 ms | 0 ms |
-| Total transferred | 578 KiB | 629 KiB |
+| Largest contentful paint | 2.74 s | 0.65 s |
+| Cumulative layout shift | 0.0011 | 0.0011 |
+| Total blocking time | 56 ms | 0 ms |
+| Total transferred | 559 KiB | 625 KiB |
 
-The results meet the homepage lab score, LCP and CLS targets. INP requires real interaction measurements and remains unverified. Live Supabase reads, approved product photography, low-end devices, and production network conditions can change the result.
+The scores and layout shift meet the project targets. Simulated mobile LCP exceeded the 2.5 s target by 0.24 s. Lighthouse identified the mobile campaign crop as the LCP element and confirmed early discovery, eager loading and high fetch priority. Real-user INP and LCP need measurements under live conditions with the approved catalogue photos.
 
-The first campaign image uses a media-specific responsive source and high fetch priority. Alternate chapters load on selection, product imagery has fixed aspect ratios, and the approved fonts are self-hosted. The optional Three.js chunk loads after the fabric control is used and draws only on demand. Remote Supabase media retain RC3’s direct image delivery path.
+The first campaign image uses a responsive WebP source and alternate chapters load on selection. The header uses lossless WebP versions of the original wordmark at the display size. The Three.js scene loads after the fabric control is used and draws in response to interaction or viewport changes. Supabase product media use direct delivery.
 
-The raw mobile and desktop Lighthouse JSON reports and browser captures are included with the Codex Cloud handoff.
+The raw Lighthouse reports and browser captures are included in the Codex Cloud handoff.

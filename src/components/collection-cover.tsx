@@ -9,8 +9,8 @@ export function CollectionCover({ title, scene, description }: {
   description?: string;
 }) {
   const image = scene ? occasionScenes[scene] : {
-    image: '/images/campaign/portrait-blue.webp',
-    alt: 'Blue shirt styled in warm architectural light',
+    image: '/images/colombo/gallery.webp',
+    alt: 'Sky-blue shirt worn in a sunlit concrete gallery',
   };
 
   return (

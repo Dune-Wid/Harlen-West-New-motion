@@ -6,24 +6,27 @@ Next.js App Router, React 19, TypeScript, Tailwind CSS 4 and Supabase remain the
 
 ## Run with the demo catalogue
 
-Requires Node.js 22 or later and npm. From the repository root:
+1. Install Git and a current Node.js LTS release (22 or 24). In a terminal, check that both `node --version` and `npm --version` work.
+2. Download the project. If you already have the checkout open in Codex Cloud, go directly to step 3.
 
-```sh
-npm ci
-cp .env.example .env.local
-npm run dev
-```
+   ```sh
+   git clone https://github.com/Dune-Wid/Harlen-West-New-motion.git
+   cd Harlen-West-New-motion
+   ```
 
-Open `http://localhost:3000`. The example configuration uses the bundled demo catalogue and disables checkout, PayHere and indexing. Campaign and concept product imagery are labelled in the storefront.
+3. From the folder containing `package.json`, run `npm ci` to install the locked dependencies. The existing Cloud checkout is at `/workspace/Harlen-West-New-motion`.
+4. On a fresh checkout, copy `.env.example` to `.env.local`. Use `cp .env.example .env.local` in macOS/Linux or `Copy-Item .env.example .env.local` in Windows PowerShell. The example selects the demo catalogue and disables checkout, PayHere and indexing. The demo needs no API keys or database setup.
+5. Run `npm run dev` and leave the terminal open. On your own computer, open `http://localhost:3000` or the local address Next.js prints. In Codex Cloud, use the environment’s HTTP preview for the server port when configured.
+6. Open **Shop**, choose **Signature Poplin**, change the colour, select a size and add the shirt to the bag. Use **Ctrl+C** in the terminal to stop the server. Run `npm run dev` again to restart it.
 
 ## Verify the release
 
 ```sh
 npm test
 npm run verify:release
-npm run typecheck
 npm run lint
 npm run build
+npm run typecheck
 npx playwright install chromium
 ```
 

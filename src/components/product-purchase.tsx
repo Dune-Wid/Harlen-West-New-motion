@@ -31,12 +31,12 @@ export function ProductPurchase({product, initialColour}:{product:Product; initi
   // Real uploaded images take priority. Concept styling is used only until a
   // colourway has its own product photos; never silently mix other colours.
   const hasRealPhotos = Boolean(selected.media?.length);
+  const studioColour = selected.image.match(/^\/images\/colombo\/shirt-(white|blue|navy|sand|sage|charcoal|pink|stripe)\.webp$/)?.[1];
   const gallery:GalleryImage[] = hasRealPhotos
     ? (selected.media ?? []).slice(0,6).map((src,index)=>({src,alt:`${product.name}, ${selected.name} — photo ${index+1}`}))
     : [
       {src:selected.image,alt:`${product.name} in ${selected.name} — concept image`},
-      {src:product.detailImage??'/images/editorial-blue.webp',alt:`Illustrative ${product.name} styling`},
-      {src:'/images/craft.webp',alt:'Illustrative collar and fabric construction detail'}
+      ...(studioColour ? [{src:`/images/colombo/detail-${studioColour}.webp`,alt:`Collar detail in ${selected.name} — concept image`}] : [])
     ];
 
   function handleAdd(){

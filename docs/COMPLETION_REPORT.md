@@ -2,7 +2,7 @@
 
 Motion Edition imports RC3 into an independent Git history and applies a customer-facing redesign. It includes a three-chapter campaign, three occasion covers, a lookbook, the interactive fabric study, a responsive catalogue, an accessible product gallery, and refined customer service and commerce pages.
 
-The source wordmark, imagery, approved type and colours are reused. The RC3 admin and API trees, Supabase migrations, server modules, and request proxy are unchanged in the destination. Catalogue rendering uses the selected RC3 data source. Checkout, PayHere and indexing are off in the demo.
+The Colombo edit pairs the original wordmark and approved typography with a new campaign, eight studio colourways and matching collar details. The RC3 admin and API trees, Supabase migrations, server modules, and request proxy are unchanged in the destination. Catalogue rendering uses the selected RC3 data source. Checkout, PayHere and indexing are off in the demo.
 
 ## Handoff
 

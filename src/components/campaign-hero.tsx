@@ -1,9 +1,9 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { getImageProps } from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 
 const CHAPTER_INTERVAL_MS = 8500;
 const chapterNumber = (index: number) => String(index + 1).padStart(2, '0');
@@ -11,25 +11,25 @@ const motionQuery = '(prefers-reduced-motion: reduce)';
 
 const chapters = [
   {
-    label: 'The new wardrobe',
-    title: ['A wardrobe', 'in motion.'],
-    description: 'Considered shirts for every part of your day.',
-    desktop: '/images/campaign/hero-main.webp',
-    mobile: '/images/campaign/hero-main-mobile.webp',
+    label: 'The Colombo edit', title: ['The Colombo', 'edit.'],
+    description: 'Shirts for sunlit streets, afternoons at the gallery and long weekends.',
+    desktop: '/images/colombo/atelier.webp', mobile: '/images/colombo/atelier-mobile.webp',
+    thumb: '/images/colombo/atelier-thumb.webp', plate: 'At the atelier',
+    alt: 'Ivory shirting and pleated trousers beside dark timber shutters',
   },
   {
-    label: 'Everyday confidence',
-    title: ['Quiet', 'confidence.'],
-    description: 'From the first meeting to wherever the day takes you.',
-    desktop: '/images/campaign/hero-city.webp',
-    mobile: '/images/campaign/hero-city-mobile.webp',
+    label: 'Everyday confidence', title: ['Gallery', 'hours.'],
+    description: 'Pale blue shirting and dark trousers, worn through the afternoon.',
+    desktop: '/images/colombo/gallery.webp', mobile: '/images/colombo/gallery-mobile.webp',
+    thumb: '/images/colombo/gallery-thumb.webp', plate: 'Afternoon light',
+    alt: 'A blue shirt worn in the warm afternoon light of a concrete gallery',
   },
   {
-    label: 'Considered details',
-    title: ['The finer', 'details.'],
-    description: 'A closer look at the details that shape a shirt.',
-    desktop: '/images/campaign/hero-third-v8-desktop.webp',
-    mobile: '/images/campaign/hero-third-v8-mobile.webp',
+    label: 'Considered details', title: ['The finer', 'details.'],
+    description: 'Follow a line of stitching from the collar point to the first button.',
+    desktop: '/images/colombo/button-study.webp', mobile: '/images/colombo/button-study-mobile.webp',
+    thumb: '/images/colombo/button-study-thumb.webp', plate: 'A study in cloth',
+    alt: 'Cream shirting with a pearl-coloured button and fine collar stitching',
   },
 ];
 
@@ -50,7 +50,7 @@ function CampaignImage({ chapter, first, active }: {
   active: boolean;
 }) {
   const { props } = getImageProps({
-    src: chapter.desktop, alt: '', fill: true, sizes: '100vw',
+    src: chapter.desktop, alt: chapter.alt, fill: true, sizes: '(max-width: 760px) 100vw, 57vw',
     loading: 'eager', fetchPriority: first ? 'high' : 'auto',
   });
   const mobile = getImageProps({ src: chapter.mobile, alt: '', fill: true, sizes: '100vw' });
@@ -58,7 +58,7 @@ function CampaignImage({ chapter, first, active }: {
   return (
     <picture className={active ? 'edition-hero-image is-current' : 'edition-hero-image'}>
       <source media="(max-width: 760px)" srcSet={mobile.props.srcSet} sizes="100vw" />
-      <img {...props} alt="" />
+      <img {...props} alt={active ? chapter.alt : ''} />
     </picture>
   );
 }
@@ -94,36 +94,30 @@ export function CampaignHero() {
 
   return (
     <section className="edition-hero" aria-label="HARLEN WEST campaign" aria-roledescription="carousel">
-      <div className="edition-hero-media" aria-hidden="true">
+      <div className="edition-hero-content">
+        <div className="edition-hero-copy" key={active}>
+          <p className="colombo-kicker">Menswear <span aria-hidden="true">/</span> Sri Lanka</p>
+          <h1>{chapter.title[0]} <em>{chapter.title[1]}</em></h1>
+          <p className="hero-description">{chapter.description}</p>
+        </div>
+        <Link href="/shop" className="edition-hero-link" onFocus={() => setCopyFocused(true)} onBlur={() => setCopyFocused(false)}>Shop the shirts <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <div className="edition-chapters" role="group" aria-label="Campaign chapter selection">
+          {chapters.map((item, index) => (
+            <button key={item.label} type="button" aria-label={`${chapterNumber(index)} ${item.label}`} aria-pressed={index === active} onClick={() => select(index)}>
+              <Image src={item.thumb} alt="" width={48} height={54} unoptimized />
+            </button>
+          ))}
+          <button className="edition-play" type="button" aria-label={playing ? 'Pause campaign rotation' : 'Play campaign rotation'} onClick={() => setPlayback(!playing)}>
+            {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+      <div className="edition-hero-media">
         {chapters.map((item, index) => (index === last || index === active) &&
           <CampaignImage key={item.desktop} chapter={item} first={index === 0} active={index === active} />)}
-      </div>
-      <div className="edition-hero-shade" />
-      <div className="edition-hero-content">
-        <div key={active} className="edition-hero-copy">
-          <span className="edition-hero-kicker">The HARLEN WEST campaign</span>
-          <h1>{chapter.title[0]} <em>{chapter.title[1]}</em></h1>
-          <p>{chapter.description}</p>
-          <Link href="/shop" className="edition-hero-link" onFocus={() => setCopyFocused(true)} onBlur={() => setCopyFocused(false)}>Explore collection <ArrowUpRight size={18} aria-hidden="true" /></Link>
-        </div>
-        <div className="edition-hero-controls">
-          <a href="#occasions" className="edition-scroll" aria-label="Discover the edits"><ArrowDown size={17} aria-hidden="true" /> <span>Discover the edits</span></a>
-          <div className="edition-chapters" role="group" aria-label="Campaign chapter selection">
-            {chapters.map((item, index) => (
-              <button key={item.label} type="button" aria-pressed={index === active} onClick={() => select(index)}>
-                <span>{chapterNumber(index)}</span>{' '}
-                <span className="edition-chapter-name">{item.label}</span>
-                <span className="edition-chapter-rule" aria-hidden="true" key={index === active ? `${cycle}-${rotating}` : 'idle'} data-running={index === active && rotating} />
-              </button>
-            ))}
-            <button className="edition-play" type="button" aria-label={playing ? 'Pause campaign rotation' : 'Play campaign rotation'} onClick={() => setPlayback(!playing)}>
-              {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            </button>
-          </div>
-        </div>
+        <div className="hero-plate"><span>{chapter.plate}</span><small>{chapterNumber(active)} / 03 · Concept imagery</small></div>
       </div>
       <span className="sr-only" aria-live={playing ? 'off' : 'polite'}>{chapter.label}</span>
-      <small className="edition-concept">Concept campaign imagery</small>
     </section>
   );
 }

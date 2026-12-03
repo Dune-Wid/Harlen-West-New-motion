@@ -1,9 +1,9 @@
-# A wardrobe in motion
+# The Colombo edit
 
-Campaign photography takes the first viewport. A bordered typographic frame holds a two-line headline, the collection link, and three chapter controls. A separate, quieter typesetting system carries the shopping pages. The approved navy, ivory, and warm gold palette and original wordmark carry through both.
+An ivory masthead opens onto a split campaign cover. Cormorant Garamond carries the headline on the paper panel. The adjoining photograph shows a man at timber shutters, in a gallery or in a close study of a shirt collar, depending on the selected chapter. Thumbnail buttons switch chapters and a separate control pauses the rotation. On phones, a dedicated crop sits above the headline.
 
-The homepage moves from campaign to occasion portraits, featured catalogue, a collar photograph and optional material study, then an asymmetric lookbook and collection invitation. Each portrait leads to its corresponding collection. Mobile uses dedicated campaign crops, stacks the retail sections, and keeps product actions visible.
+The occasion index links to the three shoppable collections. Four featured shirts follow, with studio photography, LKR prices and colour selectors. The lookbook pairs each occasion with a photograph and links directly to that collection. On larger screens, each plate scrolls over its predecessor. Smaller screens and reduced-motion preferences use an ordinary sequence of images.
 
-Cormorant Garamond sets editorial headlines. DM Sans sets controls, prices, and copy. A shared outer inset runs from 20 px on compact screens to 100 px on large screens. Dividers align with that inset. Gold on ivory is reserved for decoration.
+The new campaign and shirt images are original AI-generated concept visuals. They illustrate styling and colour. Approved product media from Supabase takes priority for each colourway. The demo gallery pairs the studio photograph with a collar detail from the same shirt. Campaign assets and reduced-bandwidth crops are stored in `public/images/colombo`.
 
-CSS handles image crossfades and interaction feedback. The browser controls scrolling. The apparel study uses a procedural folded surface and explicit rotation controls. The associated photography and explanation remain available with reduced motion, limited graphics support, or JavaScript disabled. Native dialogs hold keyboard focus and return it to the invoking control.
+A dark green fabric study gives the visitor a closer look at the weave. The 3D view responds to pointer movement, page scroll and two keyboard-accessible rotation controls. The story section closes with the original HARLEN WEST signature device.

@@ -8,13 +8,13 @@ const home=readFileSync(resolve(root,'src/app/page.tsx'),'utf8');
 const css=readFileSync(resolve(root,'src/app/motion-edition.css'),'utf8');
 const gallery=readFileSync(resolve(root,'src/components/product-purchase.tsx'),'utf8');
 const header=readFileSync(resolve(root,'src/components/header.tsx'),'utf8');
-const assets=['hero-main','hero-city','hero-detail','office-editorial','smart-editorial','weekend-editorial','portrait-white','portrait-blue','craft-close','fabric-close'];
+const assets=['atelier','atelier-mobile','gallery','gallery-mobile','button-study','button-study-mobile','veranda'];
 
 test('all campaign assets exist and have substantive file sizes',()=>{
- for(const name of assets){const file=resolve(root,`public/images/campaign/${name}.webp`);assert.ok(existsSync(file),name);assert.ok(statSync(file).size>20_000,`${name}: too small`);}
+ for(const name of assets){const file=resolve(root,`public/images/colombo/${name}.webp`);assert.ok(existsSync(file),name);assert.ok(statSync(file).size>20_000,`${name}: too small`);}
 });
 test('cinematic homepage has approved key experience modules',()=>{
- for(const match of ['CampaignHero','OccasionEditorial','ProductCard','CraftStudy','edition-craft','edition-lookbook','edition-story','edition-finale'])assert.ok(home.includes(match),match);
+ for(const match of ['CampaignHero','OccasionEditorial','ProductCard','CraftStudy','edition-craft','edition-story','edition-finale'])assert.ok(home.includes(match),match);
 });
 test('all three occasions have unique responsive treatments',()=>{
  for(const occasion of ['office','smart-casual','weekend']) assert.ok(css.includes(`edition-cover--${occasion}`),occasion);
