@@ -124,8 +124,8 @@ export function ProductPurchase({product, initialColour}:{product:Product; initi
       <div className="demo-warning">{hasRealPhotos?'Live availability is confirmed during checkout.':'Concept photography is shown until approved product images are uploaded. Live availability is confirmed during checkout.'}</div>
       <div className="pdp-accordions">
         <details><summary>DESIGN NOTES</summary><p>A clean silhouette, considered finishing and a modern approach to everyday dressing. Actual materials and specifications will be supplied after production samples are approved.</p></details>
-        <details><summary>FABRIC & CARE</summary><p>Composition, wash instructions and care recommendations will appear here once confirmed by the manufacturer.</p></details>
-        <details><summary>DELIVERY & RETURNS</summary><p>Delivery estimates, coverage, charges and return terms will be published after the logistics policies are finalized.</p></details>
+        <details><summary>FABRIC & CARE</summary><p>Composition and wash instructions will appear here once confirmed by the manufacturer.</p><Link href="/care" className="edition-text-link">Read the shirt care guide</Link></details>
+        <details><summary>DELIVERY & RETURNS</summary><div className="policy-actions"><Link href="/shipping" className="edition-text-link">Delivery information</Link><Link href="/returns" className="edition-text-link">Returns &amp; exchanges</Link></div></details>
       </div>
     </div>
     {zoomed&&<StorefrontDialog className="edition-lightbox-layer" label={`Enlarged ${product.name} photograph`} onDismiss={()=>setZoomed(false)}>

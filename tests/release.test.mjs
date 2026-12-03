@@ -14,7 +14,7 @@ test('all campaign assets exist and have substantive file sizes',()=>{
  for(const name of assets){const file=resolve(root,`public/images/colombo/${name}.webp`);assert.ok(existsSync(file),name);assert.ok(statSync(file).size>20_000,`${name}: too small`);}
 });
 test('cinematic homepage has approved key experience modules',()=>{
- for(const match of ['CampaignHero','OccasionEditorial','ProductCard','CraftStudy','edition-craft','edition-story','edition-finale'])assert.ok(home.includes(match),match);
+ for(const match of ['CampaignHero','OccasionEditorial','ProductCard','CraftStudy','edition-craft','BrandIntroduction'])assert.ok(home.includes(match),match);
 });
 test('all three occasions have unique responsive treatments',()=>{
  for(const occasion of ['office','smart-casual','weekend']) assert.ok(css.includes(`edition-cover--${occasion}`),occasion);

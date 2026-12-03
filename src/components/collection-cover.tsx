@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { occasionScenes } from './occasion-editorial';
+import { occasionScenes } from '@/lib/occasion-scenes';
 
 export function CollectionCover({ title, scene, description }: {
   title: string;

@@ -3,11 +3,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { commerceAdmin } from '@/lib/commerce/server';
+import { CookieSettingsButton } from './cookie-preferences';
 
 const navigation = [
   { title: 'Shop', links: [['All shirts', '/shop'], ['Office', '/collections/office'], ['Smart Casual', '/collections/smart-casual'], ['Weekend', '/collections/weekend']] },
   { title: 'Explore', links: [['Our story', '/about'], ['Fit guide', '/fit-guide'], ['Wishlist', '/wishlist'], ['Compare shirts', '/compare'], ['Shopping bag', '/bag']] },
-  { title: 'Customer care', links: [['Contact', '/contact'], ['Delivery information', '/shipping'], ['Returns & exchanges', '/returns'], ['Privacy', '/privacy'], ['Terms', '/terms']] },
+  { title: 'Customer care', links: [['Contact', '/contact'], ['Shirt care', '/care'], ['Delivery information', '/shipping'], ['Returns & exchanges', '/returns'], ['Privacy', '/privacy'], ['Terms', '/terms']] },
 ];
 
 export async function Footer() {
@@ -42,7 +43,7 @@ export async function Footer() {
       </div>
       <div className="edition-footer-end">
         <span>© {new Date().getFullYear()} HARLEN WEST</span>
-        <span>Concept imagery is illustrative.</span>
+        <div className="footer-privacy"><Link href="/cookies">Cookies &amp; browser storage</Link><CookieSettingsButton /></div>
       </div>
     </footer>
   );

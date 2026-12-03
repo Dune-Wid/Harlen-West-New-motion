@@ -5,7 +5,7 @@
 - Next.js App Router delivers the user-facing site.
 - Typed `Product` models are exposed from `src/lib/catalog.ts`.
 - Product cards, browse filters, product purchase controls and site navigation are independent components.
-- Guest wishlist and demo bag are persisted to browser localStorage. **This is not secure inventory or order storage.**
+- The shopping bag uses browser localStorage. The optional browser storage choice gates wishlist and comparison persistence. Revoking permission erases saved lists from localStorage while leaving the bag and in-memory selections available. Staff authentication uses a separate Supabase cookie flow scoped to the admin routes.
 - No server database or payment gateway is active.
 
 ## Recommended production module boundaries

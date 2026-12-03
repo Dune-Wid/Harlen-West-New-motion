@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { StoreProvider } from '@/components/store-provider';
 import { BagDrawer } from '@/components/bag-drawer';
+import { CookieNotice } from '@/components/cookie-preferences';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '@fontsource-variable/dm-sans';
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body><StoreProvider>{children}<BagDrawer /></StoreProvider></body></html>;
+  return <html lang="en"><body><StoreProvider>{children}<BagDrawer /><CookieNotice /></StoreProvider></body></html>;
 }

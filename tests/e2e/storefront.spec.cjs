@@ -41,7 +41,7 @@ test('staff login page is available', async ({ page }) => {
 });
 
 test('informational pages and occasion collections load', async ({ page }) => {
-  for (const path of ['/fit-guide', '/about', '/contact', '/shipping', '/returns', '/privacy', '/terms', '/collections/office', '/collections/weekend', '/collections/smart-casual']) {
+  for (const path of ['/fit-guide', '/about', '/contact', '/shipping', '/returns', '/privacy', '/cookies', '/care', '/terms', '/collections/office', '/collections/weekend', '/collections/smart-casual']) {
     const response = await page.goto(baseURL + path);
     expect(response?.status(), 'HTTP status for ' + path).toBe(200);
     await expect(page.locator('main'), 'Main content for ' + path).toBeVisible();

@@ -1,12 +1,13 @@
 import { Suspense } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { ProductCard } from '@/components/product-card';
 import { CampaignHero } from '@/components/campaign-hero';
-import { OccasionEditorial, occasionScenes } from '@/components/occasion-editorial';
+import { OccasionEditorial } from '@/components/occasion-editorial';
+import { BrandIntroduction } from '@/components/brand-introduction';
+import { occasionScenes } from '@/lib/occasion-scenes';
 import { CraftStudy } from '@/components/craft-study';
 import { getStorefrontProducts } from '@/lib/supabase/catalog-source';
 
@@ -51,11 +52,7 @@ export default function Home() {
           </div>
           <CraftStudy />
         </section>
-        <section className="edition-story edition-finale" aria-labelledby="story-title">
-          <Image src="/brand/signature-device.png" alt="" width={90} height={32} unoptimized />
-          <h2 id="story-title">A label taking shape <em>in Sri Lanka.</em></h2>
-          <Link href="/about" className="edition-text-link">Our story <ArrowUpRight size={17} aria-hidden="true" /></Link>
-        </section>
+        <BrandIntroduction />
       </main>
       <Suspense><Footer /></Suspense>
     </div>

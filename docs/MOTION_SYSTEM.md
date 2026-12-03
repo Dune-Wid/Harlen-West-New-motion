@@ -2,13 +2,12 @@
 
 | Interaction | Timing | Technique |
 | --- | --- | --- |
-| Link and control feedback | 180 ms | Background and small directional transforms |
-| Search and menu entry | 320–360 ms | Existing eased overlay keyframes and native dialog focus |
-| Chapter transitions | 460 ms text, 650 ms image | One image crossfade and a 6 px text entrance. The first photograph paints without an opening fade. |
-| Chapter interval | 8.5 seconds | Timer runs only while the page is visible, the collection link is unfocused and rotation is enabled. Manual chapter selection restarts the countdown. |
-| Lookbook depth | Viewport entry to mid-view | Sticky photographic plates with a perspective and scale entrance on supporting desktop browsers. Static sequence on mobile and with reduced motion. |
-| Fabric study | 220 ms | Ease-out rotation using buttons, with pitch and yaw from viewport position and mouse movement. One rendering context and capped device pixel ratio. |
+| Campaign chapter changes | 480 ms copy, 680 ms photo | A small copy entrance and photographic crossfade. The first photograph paints at full opacity. |
+| Campaign rotation | 8.5 s | The timer runs while playback is enabled, the document is visible and the campaign links are unfocused. Choosing a chapter restarts the countdown. |
+| Lookbook selection | Up to 520 ms | A short photographic fade and a caption entrance after the user chooses an occasion. The lookbook uses standard document flow. |
+| Point of View monogram | 190 ms response | CSS perspective and lighting changes follow a mouse pointer over the framed plaque. The upright plaque is present on touch screens and with reduced motion. |
+| Fabric study | 220 ms button rotation | Button input, viewport position and mouse movement turn the cloth. The deferred canvas renders in response to interaction and shuts down on context loss. |
 
-CSS uses the brand’s existing ease-out curve. The lookbook and primary navigation stay usable with static CSS. Reduced motion stops autoplay by default, removes motion transitions and leaves the craft photograph in place. The canvas is loaded on explicit request. It renders in response to resize, rotation, scrolling while visible, pointer movement or viewport re-entry and handles unavailable or lost graphics context by falling back to the photograph. Canvas observers, materials and renderer are cleaned up on unmount.
+Reduced motion stops campaign autoplay by default and uses static transitions for the lookbook and monogram. The cloth photograph remains available when reduced motion is enabled, WebGL is unavailable or the context is lost. Navigation, product selections and checkout work independently of the motion effects.
 
-The fabric study is procedural and illustrates shape and texture. It does not describe the material composition of a product. Checkout and product purchase have no WebGL dependency.
+The procedural fabric study illustrates shape and texture. Product-specific materials and care instructions must come from approved catalogue information or the garment label.

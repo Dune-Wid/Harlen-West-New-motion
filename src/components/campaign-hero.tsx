@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 
 const CHAPTER_INTERVAL_MS = 8500;
 const chapterNumber = (index: number) => String(index + 1).padStart(2, '0');
@@ -50,7 +50,7 @@ function CampaignImage({ chapter, first, active }: {
   active: boolean;
 }) {
   const { props } = getImageProps({
-    src: chapter.desktop, alt: chapter.alt, fill: true, sizes: '(max-width: 760px) 100vw, 57vw',
+    src: chapter.desktop, alt: chapter.alt, fill: true, sizes: '100vw',
     loading: 'eager', fetchPriority: first ? 'high' : 'auto',
   });
   const mobile = getImageProps({ src: chapter.mobile, alt: '', fill: true, sizes: '100vw' });
@@ -94,28 +94,36 @@ export function CampaignHero() {
 
   return (
     <section className="edition-hero" aria-label="HARLEN WEST campaign" aria-roledescription="carousel">
+      <div className="edition-hero-media">
+        {chapters.map((item, index) => (index === last || index === active) &&
+          <CampaignImage key={item.desktop} chapter={item} first={index === 0} active={index === active} />)}
+      </div>
       <div className="edition-hero-content">
         <div className="edition-hero-copy" key={active}>
           <p className="colombo-kicker">Menswear <span aria-hidden="true">/</span> Sri Lanka</p>
           <h1>{chapter.title[0]} <em>{chapter.title[1]}</em></h1>
           <p className="hero-description">{chapter.description}</p>
         </div>
-        <Link href="/shop" className="edition-hero-link" onFocus={() => setCopyFocused(true)} onBlur={() => setCopyFocused(false)}>Shop the shirts <ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <div className="edition-hero-actions" onFocus={() => setCopyFocused(true)} onBlur={event => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setCopyFocused(false);
+        }}>
+          <Link href="/shop" className="edition-hero-link">Shop the shirts <ArrowUpRight size={19} aria-hidden="true" /></Link>
+          <a href="#occasions" className="edition-hero-lookbook">View lookbook <ArrowDown size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+      <div className="edition-filmstrip">
+        <div className="hero-plate"><span>{chapter.plate}</span><small>Concept imagery</small></div>
         <div className="edition-chapters" role="group" aria-label="Campaign chapter selection">
           {chapters.map((item, index) => (
             <button key={item.label} type="button" aria-label={`${chapterNumber(index)} ${item.label}`} aria-pressed={index === active} onClick={() => select(index)}>
-              <Image src={item.thumb} alt="" width={48} height={54} unoptimized />
+              <Image src={item.thumb} alt="" width={76} height={58} unoptimized />
+              <span aria-hidden="true">{chapterNumber(index)}</span>
             </button>
           ))}
           <button className="edition-play" type="button" aria-label={playing ? 'Pause campaign rotation' : 'Play campaign rotation'} onClick={() => setPlayback(!playing)}>
-            {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
+            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
           </button>
         </div>
-      </div>
-      <div className="edition-hero-media">
-        {chapters.map((item, index) => (index === last || index === active) &&
-          <CampaignImage key={item.desktop} chapter={item} first={index === 0} active={index === active} />)}
-        <div className="hero-plate"><span>{chapter.plate}</span><small>{chapterNumber(active)} / 03 · Concept imagery</small></div>
       </div>
       <span className="sr-only" aria-live={playing ? 'off' : 'polite'}>{chapter.label}</span>
     </section>

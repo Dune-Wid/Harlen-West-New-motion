@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type {Product} from '@/lib/catalog';
+import { getBrowserPreference, useBrowserPreference } from '@/lib/browser-preferences';
 
 type CartItem = { key:string; productId:string; color:string; size:string; qty:number };
 type StoreValue = {
@@ -33,6 +34,7 @@ export function StoreProvider({children}:{children:React.ReactNode}) {
   const [compareIds,setCompareIds]=useState<string[]>([]);
   const [bagOpen,setBagOpen]=useState(false);
   const [ready,setReady]=useState(false);
+  const preference = useBrowserPreference();
   useEffect(()=>{
     let mounted=true;
     fetch('/api/catalog',{cache:'no-store'}).then(async r=>{if(!r.ok) throw new Error('Catalog unavailable');return await r.json() as Product[]}).then(rows=>{if(mounted){setCatalog(rows);setCatalogStatus('ready')}}).catch(()=>{if(mounted)setCatalogStatus('error')});
@@ -50,8 +52,10 @@ export function StoreProvider({children}:{children:React.ReactNode}) {
           if(Array.isArray(data.cart)) {
             setCart(data.cart.filter((i:CartItem)=>i && typeof i.productId==='string' && typeof i.color==='string' && typeof i.size==='string' && Number.isInteger(i.qty) && i.qty>0).map((i:CartItem)=>({productId:i.productId,color:i.color,size:i.size,qty:Math.min(20,i.qty),key:`${i.productId}|${i.color}|${i.size}`})));
           }
-          if(Array.isArray(data.wishIds)) setWishIds(data.wishIds.filter((id:unknown)=>typeof id==='string'));
-          if(Array.isArray(data.compareIds))setCompareIds(data.compareIds.filter((id:unknown)=>typeof id==='string').slice(0,3));
+          if (getBrowserPreference() === 'remember') {
+            if(Array.isArray(data.wishIds)) setWishIds(data.wishIds.filter((id:unknown)=>typeof id==='string'));
+            if(Array.isArray(data.compareIds))setCompareIds(data.compareIds.filter((id:unknown)=>typeof id==='string').slice(0,3));
+          }
         }
       }
     }catch { /* corrupted or blocked storage: reset gracefully */ }
@@ -59,7 +63,17 @@ export function StoreProvider({children}:{children:React.ReactNode}) {
     }, 0);
     return () => window.clearTimeout(restore);
   },[]);
-  useEffect(()=>{ if(ready) { try {localStorage.setItem(STORAGE,JSON.stringify({cart,wishIds,compareIds}));}catch {} }},[ready,cart,wishIds,compareIds]);
+  useEffect(() => {
+    if (!ready) return;
+    const savedLists = preference === 'remember' ? { wishIds, compareIds } : {};
+    try {
+      if (cart.length || (preference === 'remember' && (wishIds.length || compareIds.length))) {
+        localStorage.setItem(STORAGE, JSON.stringify({ cart, ...savedLists }));
+      } else {
+        localStorage.removeItem(STORAGE);
+      }
+    } catch { /* Storage can be blocked by the browser. */ }
+  }, [ready, cart, wishIds, compareIds, preference]);
   const addToBag=useCallback((productId:string,color:string,size:string)=>{
     const product=catalog.find(p=>p.id===productId);
     if(!product || !product.sizes.includes(size))return false;

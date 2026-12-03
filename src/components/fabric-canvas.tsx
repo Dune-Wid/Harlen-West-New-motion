@@ -45,7 +45,7 @@ export default function FabricCanvas({ angle, onReady, onError, revealed }: {
 
     const scene = new Scene();
     scene.background = null;
-    renderer.setClearColor('#263532');
+    renderer.setClearColor('#081f3a');
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 
     const camera = new PerspectiveCamera(36, 1, 0.1, 20);
@@ -86,10 +86,10 @@ export default function FabricCanvas({ angle, onReady, onError, revealed }: {
     weave.needsUpdate = true;
 
     const fabric = new MeshStandardMaterial({
-      color: '#dfc8a7', map: weave, bumpMap: weave, bumpScale: 0.018, roughness: 0.92, side: DoubleSide,
+      color: '#f7f2e8', map: weave, bumpMap: weave, bumpScale: 0.018, roughness: 0.92, side: DoubleSide,
     });
     const backing = fabric.clone();
-    backing.color.set('#c9b392');
+    backing.color.set('#b68b58');
     // Offset the lower folds so the turning edge exposes the layers of cloth.
     for (let layer = 2; layer >= 0; layer--) {
       const ply = new Mesh(geometry, layer ? backing : fabric);
@@ -98,11 +98,11 @@ export default function FabricCanvas({ angle, onReady, onError, revealed }: {
       textile.add(ply);
     }
 
-    const key = new DirectionalLight('#fff0d8', 2.4);
+    const key = new DirectionalLight('#f7f2e8', 2.4);
     key.position.set(-3, 2, 4);
-    const fill = new DirectionalLight('#b4ceec', 0.9);
+    const fill = new DirectionalLight('#fbf8f3', 0.9);
     fill.position.set(4, -2, 2);
-    scene.add(key, fill, new AmbientLight('#e7dfd5', 0.68));
+    scene.add(key, fill, new AmbientLight('#fbf8f3', 0.68));
 
     let pointerX = 0;
     let pointerY = 0;

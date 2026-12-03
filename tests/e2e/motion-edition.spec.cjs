@@ -164,6 +164,7 @@ test('product colour changes photo, selected size and lightbox', async ({ page }
 
 test('wishlist, comparison and bag persist and support removal', async ({ page }) => {
   await page.goto('/shop');
+  await page.getByRole('button', { name: 'Remember my lists' }).click();
   await page.getByRole('button', { name: 'Save Signature Poplin to wishlist' }).click();
   const compare = page.locator('.shop-products-grid').getByRole('button', { name: 'Compare', exact: true });
   for (let i = 0; i < 4; i++) await compare.first().click();
@@ -220,30 +221,52 @@ test('layouts stay within the viewport across specified widths', async ({ page }
 
 test('key storefront views pass automated WCAG A and AA checks', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const path of ['/', '/shop', '/shop/signature-poplin', '/checkout', '/fit-guide', '/order/confirmation', '/collections/office']) {
+  for (const path of ['/', '/shop', '/shop/signature-poplin', '/checkout', '/fit-guide', '/order/confirmation', '/collections/office', '/privacy', '/cookies', '/care']) {
     await page.goto(path);
     const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(result.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target) })), path).toEqual([]);
   }
 });
 
-test('lookbook stays in place as the next photograph scrolls over it, with a static reduced-motion layout', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/');
-  const plates = page.locator('.lookbook-plate');
-  await expect(plates).toHaveCount(3);
-  const scrollIntoStack = distance => plates.first().evaluate((node, extra) => {
-    window.scrollTo({ top: node.parentElement.getBoundingClientRect().top + window.scrollY + extra, behavior: 'instant' });
-  }, distance);
-  await scrollIntoStack(70);
-  const bounds = async index => (await plates.nth(index).boundingBox()).y;
-  const pinned = await bounds(0);
-  const following = await bounds(1);
-  await scrollIntoStack(230);
-  expect(await bounds(0)).toBeCloseTo(pinned, 0);
-  expect(await bounds(1)).toBeLessThan(following - 100);
+test('lookbook changes looks on request and links to the selected collection', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(plates.first()).toHaveCSS('position', 'static');
-  await plates.last().getByRole('link').click();
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Essential only' }).click();
+  const lookbook = page.getByRole('region', { name: 'A day in Colombo.' });
+  await expect(lookbook.getByRole('button', { name: 'Office', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await lookbook.getByRole('button', { name: 'Weekend', exact: true }).click();
+  await expect(lookbook.getByRole('heading', { name: 'Weekend', exact: true })).toBeVisible();
+  await expect(lookbook.getByRole('img')).toHaveCSS('animation-name', 'none');
+  await lookbook.getByRole('link', { name: 'Shop Weekend' }).click();
   await expect(page).toHaveURL(/\/collections\/weekend$/);
+});
+
+test('browser storage is opt-in for saved lists and revoking it keeps the bag', async ({ page }) => {
+  await page.goto('/shop');
+  const product = page.getByRole('button', { name: 'Save Signature Poplin to wishlist' });
+  await product.click();
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('harlen-west-demo-v1') || '{}'));
+  expect((await saved()).wishIds).toBeUndefined();
+
+  await page.getByRole('button', { name: 'Remember my lists' }).click();
+  await expect.poll(async () => (await saved()).wishIds).toHaveLength(1);
+  await page.goto('/shop/signature-poplin');
+  await page.getByRole('button', { name: 'M — available' }).click();
+  await page.getByRole('button', { name: 'Add to bag' }).click();
+  await expect(page.getByRole('dialog', { name: 'Shopping bag' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  const trigger = page.getByRole('button', { name: 'Cookie settings', exact: true });
+  await trigger.click();
+  const settings = page.getByRole('dialog', { name: 'Cookie settings' });
+  await expect(settings.getByRole('button', { name: 'Close cookie settings' })).toBeFocused();
+  await settings.getByRole('button', { name: 'Essential only' }).click();
+  await expect(settings).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect.poll(async () => (await saved()).wishIds).toBeUndefined();
+  await page.goto('/bag');
+  await expect(page.getByRole('link', { name: 'Signature Poplin', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Remember my lists' })).toHaveCount(0);
+  await page.goto('/wishlist');
+  await expect(page.getByText(/Use the heart/)).toBeVisible();
 });

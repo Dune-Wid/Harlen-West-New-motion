@@ -6,7 +6,7 @@
 - `public/brand/wordmark-navy.png`: pixel-exact **wordmark lettering crop** from the supplied composite, without the flag/device or lower strip.
 - `public/brand/wordmark-ivory.png`: the same letterform alpha silhouette recoloured ivory for use over dark imagery. **The shapes are not re-typeset.**
 - `public/brand/signature-device.png`: supplied separate device, unmodified.
-- `public/brand/monogram-provisional.png`: supplied HW monogram, preserved only for future review — not displayed as an approved production logo.
+- `public/brand/monogram-provisional.png`: supplied HW monogram source. The original `monogram-study.png` treatment appears in the Point of View editorial section. The supplied wordmark is the primary logo.
 
 ## Palette
 
